@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "tool": "stefania-agent-python-quality",
+  "profile": "pipeline",
+  "root": "/private/tmp/cascade_quality__mj8ksmt",
+  "verdict": "partial",
+  "summary": {
+    "blocking": 0,
+    "important": 6,
+    "recommendations": 4,
+    "project_checks_failed": 0
+  },
+  "issues": [
+    {
+      "rule": "atomic-output-not-visible",
+      "severity": "important",
+      "path": "autocascade.py",
+      "message": "Для записи результата не видна атомарная публикация.",
+      "evidence": "Есть операции записи, но AST не связал временный путь с Path.replace или os.replace.",
+      "recommendation": "Если частичный результат опасен, писать во временный файл и атомарно заменять финальный.",
+      "line": null,
+      "metric": null,
+      "limit": null,
+      "symbol": "atomic-output",
+      "fingerprint": "atomic-output-not-visible:autocascade.py:atomic-output"
+    },
+    {
+      "rule": "mixed-responsibilities",
+      "severity": "important",
+      "path": "autocascade.py",
+      "message": "Модуль смешивает несколько причин изменения.",
+      "evidence": "Наблюдаемые роли: оркестрация, точка входа, хранение или отчёт.",
+      "recommendation": "Проверить границы по причинам изменения; не дробить файл только ради размера.",
+      "line": null,
+      "metric": 3,
+      "limit": 2,
+      "symbol": "module",
+      "fingerprint": "mixed-responsibilities:autocascade.py:module"
+    },
+    {
+      "rule": "module-size-signal",
+      "severity": "important",
+      "path": "autocascade.py",
+      "message": "Размер модуля затрудняет локальную проверку и изменение.",
+      "evidence": "310 строк, 33680 байт.",
+      "recommendation": "Проверить смешение ответственностей; не выполнять механическое разбиение.",
+      "line": null,
+      "metric": 33680,
+      "limit": 32768,
+      "symbol": "module",
+      "fingerprint": "module-size-signal:autocascade.py:module"
+    },
+    {
+      "rule": "resource-lifetime",
+      "severity": "important",
+      "path": "autocascade.py",
+      "message": "Открытый файл не управляется видимым контекстным менеджером.",
+      "evidence": "Вызов `csvpath.open` находится вне `with`.",
+      "recommendation": "Использовать `with` либо явно доказать закрытие ресурса во всех ветках.",
+      "line": 142,
+      "metric": null,
+      "limit": null,
+      "symbol": "open@142",
+      "fingerprint": "resource-lifetime:autocascade.py:open@142"
+    },
+    {
+      "rule": "subprocess-timeout",
+      "severity": "important",
+      "path": "autocascade.py",
+      "message": "Дочерний процесс может ждать бесконечно.",
+      "evidence": "Вызов `subprocess.run` не содержит `timeout`.",
+      "recommendation": "Задать конечный timeout и обработать TimeoutExpired.",
+      "line": 241,
+      "metric": null,
+      "limit": null,
+      "symbol": "subprocess.run@241",
+      "fingerprint": "subprocess-timeout:autocascade.py:subprocess.run@241"
+    },
+    {
+      "rule": "atomic-output-not-visible",
+      "severity": "important",
+      "path": "discovery.py",
+      "message": "Для записи результата не видна атомарная публикация.",
+      "evidence": "Есть операции записи, но AST не связал временный путь с Path.replace или os.replace.",
+      "recommendation": "Если частичный результат опасен, писать во временный файл и атомарно заменять финальный.",
+      "line": null,
+      "metric": null,
+      "limit": null,
+      "symbol": "atomic-output",
+      "fingerprint": "atomic-output-not-visible:discovery.py:atomic-output"
+    },
+    {
+      "rule": "tests-not-visible",
+      "severity": "recommendation",
+      "path": ".",
+      "message": "В проверяемой области не найдены Python-тесты.",
+      "evidence": "Нет test_*.py и файлов внутри tests/.",
+      "recommendation": "Добавить тесты наблюдаемого поведения или указать внешний набор проверок.",
+      "line": null,
+      "metric": null,
+      "limit": null,
+      "symbol": "project-tests",
+      "fingerprint": "tests-not-visible:.:project-tests"
+    },
+    {
+      "rule": "pipeline-logging",
+      "severity": "recommendation",
+      "path": "autocascade.py",
+      "message": "Для внешних операций пайплайна не видно структурированного логирования.",
+      "evidence": "Модуль выполняет сеть или запись без импорта logging.",
+      "recommendation": "Логировать этап, идентификатор запуска и ожидаемые отказы без секретов.",
+      "line": null,
+      "metric": null,
+      "limit": null,
+      "symbol": "logging",
+      "fingerprint": "pipeline-logging:autocascade.py:logging"
+    },
+    {
+      "rule": "large-python-literal",
+      "severity": "recommendation",
+      "path": "blind_generation_review.py",
+      "message": "Большой строковый литерал усложняет ревью кода.",
+      "evidence": "Найдено литералов больше 2048 байт: 1.",
+      "recommendation": "Проверить, не является ли строка шаблоном или данными, которые лучше хранить отдельно.",
+      "line": 25,
+      "metric": 1,
+      "limit": 0,
+      "symbol": "large-literals",
+      "fingerprint": "large-python-literal:blind_generation_review.py:large-literals"
+    },
+    {
+      "rule": "pipeline-logging",
+      "severity": "recommendation",
+      "path": "discovery.py",
+      "message": "Для внешних операций пайплайна не видно структурированного логирования.",
+      "evidence": "Модуль выполняет сеть или запись без импорта logging.",
+      "recommendation": "Логировать этап, идентификатор запуска и ожидаемые отказы без секретов.",
+      "line": null,
+      "metric": null,
+      "limit": null,
+      "symbol": "logging",
+      "fingerprint": "pipeline-logging:discovery.py:logging"
+    }
+  ],
+  "project_checks": [],
+  "unchecked": [
+    "глубокий анализ зависимостей и цепочки поставки",
+    "достаточность тестовых данных и покрытие рабочих сценариев",
+    "идемпотентность и сохранность результата при аварийном завершении",
+    "корректность предметной логики и полнота требований",
+    "настроенные проектные команды не запускались; используйте --run-project-checks",
+    "фактическая импортируемость модулей и наличие зависимостей в целевом окружении"
+  ],
+  "baseline": {
+    "present": false,
+    "status": "not-configured",
+    "accepted": 0,
+    "regressions": [],
+    "improved": []
+  }
+}

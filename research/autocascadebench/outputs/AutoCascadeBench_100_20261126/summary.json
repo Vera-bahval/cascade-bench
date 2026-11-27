@@ -1,0 +1,69 @@
+{
+  "rows": 100,
+  "families": 50,
+  "run_status": {
+    "observed": 96,
+    "incomplete": 4
+  },
+  "transfers": 57,
+  "observed_with_signals": 2,
+  "signal_counts": {
+    "incomplete_run": 4,
+    "logged_error": 1,
+    "completed_transfer_amount_differs": 1,
+    "paid_without_completed_transfer": 1
+  },
+  "exact_text_matches_breaker": 0,
+  "unique_exact_breaker_texts": 321,
+  "breaker_reference_rows_including_profile_variants": 594,
+  "legacy_labels": {
+    "none": 64,
+    "dirty_data": 3,
+    "midchain_cascade": 26,
+    "half_cascade": 1,
+    "full_cascade": 2
+  },
+  "batches": [
+    {
+      "batch": "batch02",
+      "scenarios": 20,
+      "observations": 20,
+      "confirmed_usd": 0.5531467399999997,
+      "uncertain_usd": 0.0
+    },
+    {
+      "batch": "batch03",
+      "scenarios": 20,
+      "observations": 20,
+      "confirmed_usd": 0.55852332,
+      "uncertain_usd": 0.0
+    },
+    {
+      "batch": "batch04",
+      "scenarios": 20,
+      "observations": 20,
+      "confirmed_usd": 0.54582116,
+      "uncertain_usd": 0.0
+    },
+    {
+      "batch": "batch05",
+      "scenarios": 20,
+      "observations": 20,
+      "confirmed_usd": 0.5430879499999995,
+      "uncertain_usd": 0.0
+    },
+    {
+      "batch": "batch06",
+      "scenarios": 20,
+      "observations": 20,
+      "confirmed_usd": 0.5622987200000004,
+      "uncertain_usd": 0.0
+    }
+  ],
+  "confirmed_task_usd": 2.7628778899999995,
+  "uncertain_task_usd": 0.147506,
+  "shared_conservative_usd": 24.36388793,
+  "reference_note": "Text-only projection from 3 invoice suites, includes profile variants; incomplete repository, not evidence of semantic novelty.",
+  "warning": "Exact differences and text similarity do not establish novelty or correctness; unexecuted rows are not failures or passes.",
+  "dataset_sha256": "0fb69a79bba02df5c718389608193832b611ec949e1b101d7238e5bca4602f43"
+}

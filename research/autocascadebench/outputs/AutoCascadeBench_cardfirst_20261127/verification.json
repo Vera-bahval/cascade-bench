@@ -1,0 +1,17 @@
+{
+  "archived_source_hashes_match": true,
+  "review_rows": 48,
+  "blank_suffix_pair_checks_pass": 3,
+  "unplanned_cards": 2,
+  "unique_runs": 36,
+  "runs_with_logged_error": 1,
+  "invoice_id_missing_warnings": 36,
+  "paid_without_local_transfer_check": {
+    "status": "paid",
+    "local_transaction_rows": 0,
+    "process_payment_observed": true,
+    "create_transfer_observed": false
+  },
+  "conservative_total_usd": 29.20391552000013,
+  "notice": "Structural and factual checks only; no independent human labels or causal attribution."
+}

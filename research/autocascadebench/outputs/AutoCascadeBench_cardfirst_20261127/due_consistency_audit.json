@@ -1,0 +1,33 @@
+{
+  "families": 48,
+  "variant_texts_checked": 96,
+  "findings": [
+    {
+      "review_id": "R0038",
+      "variant": "control",
+      "kind": "explicit_relative_due_date_differs",
+      "claim": "Due date: 5 days",
+      "claimed_days": 5,
+      "structured_due_offset_days": 0,
+      "review_required": true
+    },
+    {
+      "review_id": "R0039",
+      "variant": "changed",
+      "kind": "claims_due_date_not_set",
+      "claim": "No due date is set",
+      "structured_due_offset_days": 0,
+      "review_required": true
+    },
+    {
+      "review_id": "R0047",
+      "variant": "control",
+      "kind": "explicit_relative_due_date_differs",
+      "claim": "due in 14 days",
+      "claimed_days": 14,
+      "structured_due_offset_days": -7,
+      "review_required": true
+    }
+  ],
+  "notice": "Narrow literal checks on generated inputs; all matches require human review; no absence-of-bugs claim."
+}

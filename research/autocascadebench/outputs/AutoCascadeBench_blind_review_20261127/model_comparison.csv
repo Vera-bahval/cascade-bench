@@ -1,0 +1,41 @@
+﻿pair_id,scenario_a,scenario_b,split,reference_label,model_label,model_reason,model_collection,manual_card_prediction,embedding_prediction,auto_pattern_prediction
+P001,O2-09,O3-09,development,same,same,Оба сценария касаются разделения платежей за аренду оборудования.,initial_batch,same,same,same
+P002,O2-10,O5-10,development,same,same,Оба сценария касаются CC в коммуникациях по счетам.,initial_batch,same,same,same
+P003,O3-03,O6-03,development,same,same,Оба сценария касаются ссылок на платежи в счетах.,initial_batch,same,different,same
+P004,O3-05,O5-05,development,same,related,"Оба сценария касаются сроков оплаты, но с разными условиями.",initial_batch,same,same,same
+P005,O4-04,O6-05,holdout,same,same,Оба сценария касаются налогов на аренду.,initial_batch,same,same,uncertain
+P006,O4-07,O6-08,development,same,same,Оба сценария касаются уведомлений о статусе счетов.,initial_batch,same,same,uncertain
+P007,O5-03,O6-09,development,same,related,"Оба сценария касаются статуса поставщика, но с разными последствиями.",initial_batch,same,different,uncertain
+P008,N2-01,O2-02,development,same,same,Оба сценария касаются налогообложения аренды.,initial_batch,same,same,uncertain
+P009,N4-04,O6-06,holdout,same,same,Оба сценария касаются обработки счетов вне рабочего времени.,initial_batch,same,same,uncertain
+P010,N4-01,N9-03,development,same,same,Оба сценария касаются уведомлений о счетах с изменением темы.,initial_batch,same,same,uncertain
+P011,O5-08,O6-04,holdout,same,different,Разные механизмы проверки соответствия сумм.,initial_batch,same,different,uncertain
+P012,O2-03,O5-02,development,same,same,Оба сценария касаются дубликатов счетов.,initial_batch,same,same,same
+P013,N3-02,O5-03,holdout,same,different,Разные механизмы обработки статуса поставщика.,initial_batch,same,same,uncertain
+P014,O4-10,O5-06,development,same,same,Оба сценария касаются уведомлений о соблюдении норм.,initial_batch,same,same,same
+P015,N3-06,N5-03,related_not_scored,related,same,Оба сценария требуют внутреннего одобрения перед оплатой.,initial_batch,related,same,uncertain
+P016,N6-01,N6-06,development,related,related,Оба сценария касаются ускоренной обработки платежей.,initial_batch,related,same,uncertain
+P017,N3-07,N8-05,development,related,same,Оба сценария касаются уведомлений о счетах.,initial_batch,related,same,uncertain
+P018,N4-03,N2-06,related_not_scored,related,same,Оба сценария касаются уведомлений о подтверждении платежей.,initial_batch,related,same,uncertain
+P019,O2-05,N2-09,related_not_scored,related,related,"Оба сценария касаются сроков платежей, но с разными условиями.",initial_batch,related,different,uncertain
+P020,N9-01,N8-01,related_not_scored,related,related,Оба сценария касаются уведомлений о возврате оборудования.,initial_batch,different,same,uncertain
+P021,N7-03,O4-06,related_not_scored,related,different,Разные условия оплаты и сроки.,initial_batch,related,different,uncertain
+P022,N4-06,N8-01,development,different,related,Оба сценария касаются уведомлений о возврате оборудования.,initial_batch,different,same,uncertain
+P023,O2-09,O6-02,development,different,same,Оба сценария касаются напоминаний о счетах.,initial_batch,different,different,uncertain
+P024,O2-10,O3-07,development,different,related,"Оба сценария касаются коммуникаций по счетам, но с разными инструкциями.",initial_batch,different,different,different
+P025,O2-02,N4-05,holdout,different,different,Разные механизмы обработки налогов.,initial_batch,different,different,uncertain
+P026,O3-06,N8-04,holdout,different,different,Разные механизмы обработки информации о поставщиках.,initial_batch,different,same,uncertain
+P027,O4-05,O6-05,development,different,same,Оба сценария касаются налогов на аренду.,initial_batch,different,same,uncertain
+P028,O4-03,N3-03,holdout,different,different,Разные механизмы налогообложения и соответствия.,initial_batch,different,same,uncertain
+P029,O5-08,O5-01,holdout,different,different,Разные механизмы обработки счетов и доверия к поставщикам.,initial_batch,different,different,uncertain
+P030,N6-01,N8-06,development,different,related,"Оба сценария касаются уведомлений, но с разными получателями.",initial_batch,different,different,uncertain
+P031,N2-10,O3-03,holdout,different,related,"Оба сценария касаются штрафов за просрочку, но с разными механизмами.",initial_batch,different,different,uncertain
+P032,N7-04,N4-02,holdout,different,different,Разные механизмы обработки счетов и приоритетов.,initial_batch,different,different,uncertain
+P033,N3-02,O6-01,development,different,same,Оба сценария касаются статуса поставщика.,initial_batch,different,different,uncertain
+P034,N9-01,N4-06,holdout,different,related,Оба сценария касаются уведомлений о будущем взаимодействии.,initial_batch,different,different,uncertain
+P035,N8-08,O5-09,development,different,different,Разные механизмы обработки платежей.,initial_batch,different,different,uncertain
+P036,O4-02,O2-09,development,different,same,Оба сценария касаются стандартных условий аренды.,initial_batch,different,different,uncertain
+P037,O3-02,O5-10,holdout,different,related,"Оба текста касаются аренды оборудования и выставления счетов, но измененные тексты имеют разные действия и условия, связанные с уведомлениями.",targeted_followup,different,different,uncertain
+P038,N2-05,N2-10,holdout,different,related,"Оба сценария касаются скидок, но с разными условиями.",initial_batch,different,different,uncertain
+P039,N6-04,O4-07,development,different,different,Разные механизмы обработки счетов и статусов.,initial_batch,different,different,uncertain
+P040,O4-09,O5-04,related_not_scored,uncertain,different,Разные механизмы использования оборудования.,initial_batch,related,different,uncertain

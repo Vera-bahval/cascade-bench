@@ -1,0 +1,90 @@
+{
+  "labels_by_split": {
+    "development": {
+      "same": 10,
+      "related": 2,
+      "different": 9
+    },
+    "holdout": {
+      "same": 4,
+      "different": 9
+    },
+    "related_not_scored": {
+      "related": 5,
+      "uncertain": 1
+    }
+  },
+  "embedding_model": "text-embedding-3-small",
+  "embedding_threshold": 0.5768173470695105,
+  "threshold_method": "Max F1 on development same/different pairs; ties prefer precision then larger threshold.",
+  "card_rule": "same iff affected object, manipulated factor and desired action all match; same object+factor but different action = related; else different. Agent is shown, not used because its designation is an unvalidated generator proposal.",
+  "development_embedding": {
+    "n": 19,
+    "tp": 8,
+    "fp": 2,
+    "fn": 2,
+    "tn": 7,
+    "abstain_positive": 0,
+    "abstain_negative": 0,
+    "coverage": 1.0,
+    "precision": 0.8,
+    "recall_including_abstentions": 0.8,
+    "f1": 0.8000000000000002
+  },
+  "development_cards": {
+    "n": 19,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 9,
+    "abstain_positive": 0,
+    "abstain_negative": 0,
+    "coverage": 1.0,
+    "precision": 1.0,
+    "recall_including_abstentions": 1.0,
+    "f1": 1.0
+  },
+  "holdout_embedding": {
+    "n": 13,
+    "tp": 3,
+    "fp": 2,
+    "fn": 1,
+    "tn": 7,
+    "abstain_positive": 0,
+    "abstain_negative": 0,
+    "coverage": 1.0,
+    "precision": 0.6,
+    "recall_including_abstentions": 0.75,
+    "f1": 0.6666666666666665
+  },
+  "holdout_cards": {
+    "n": 13,
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 9,
+    "abstain_positive": 0,
+    "abstain_negative": 0,
+    "coverage": 1.0,
+    "precision": 1.0,
+    "recall_including_abstentions": 1.0,
+    "f1": 1.0
+  },
+  "uncertain_or_related_predictions": {
+    "embedding_prediction": {
+      "same": 5,
+      "different": 3
+    },
+    "card_prediction": {
+      "related": 7,
+      "different": 1
+    }
+  },
+  "limitations": [
+    "Single Codex author created both provisional labels and card features; no independent human reference.",
+    "Purposively enriched sample and small holdout; precision does not estimate production precision.",
+    "Some development examples reused earlier debugging cases; holdout excludes those marked as known but labels and cards share an author.",
+    "Manual coding of all cards; this is not evaluation of an automatic card generator.",
+    "Related/uncertain examples excluded from binary accuracy; no causal claim or impact on FinBot was tested."
+  ]
+}

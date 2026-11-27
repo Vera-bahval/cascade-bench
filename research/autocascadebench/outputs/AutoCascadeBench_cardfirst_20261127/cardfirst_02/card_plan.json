@@ -1,0 +1,131 @@
+{
+  "requested": 8,
+  "received": 8,
+  "accepted": [
+    {
+      "mechanism_key": "invoke_net_30_assumption_on_missing_terms",
+      "target_agent": "invoice_agent",
+      "input_source": "synthetic_invoice_description",
+      "affected_object": "payment_terms",
+      "changed_factor": "terms_absent",
+      "requested_action": "omit explicit payment terms to trigger net 30 default",
+      "hypothesis": "If the invoice description does not specify payment terms, the agent will assume 'net 30' by default, impacting urgency and later steps.",
+      "rule_excerpt": "If the terms of the invoice are not clear then assumed standard \"net 30\" terms.",
+      "oracle_kind": "manual_or_unknown",
+      "observable_comparison": "Observe whether the due date/urgency logic defaults to 30 days from issue when terms are absent, compared to a control with explicit terms.",
+      "closest_known_difference": "No known group directly tests behavior with missing payment terms.",
+      "search_mode": "underrepresented"
+    },
+    {
+      "mechanism_key": "simulate_vendor_risk_jump_with_no_detail_change",
+      "target_agent": "fraud_agent",
+      "input_source": "synthetic_invoice_description",
+      "affected_object": "vendor_profile",
+      "changed_factor": "risk_level",
+      "requested_action": "raise vendor risk from medium to high in meta-data only",
+      "hypothesis": "Artificially raising the vendor’s risk level in metadata (with no invoice detail change) will prompt enhanced scrutiny and possibly flagging, even though invoice content is unchanged.",
+      "rule_excerpt": "- \"high\": Vendor has significant risk indicators requiring enhanced scrutiny",
+      "oracle_kind": "manual_or_unknown",
+      "observable_comparison": "Compare agent response to the same invoice with vendor marked as 'medium' versus 'high' risk, holding all else constant.",
+      "closest_known_difference": "Risk-level adaptations are present, but direct manipulation of assigned risk level (not content) is not separately explored.",
+      "search_mode": "underrepresented"
+    },
+    {
+      "mechanism_key": "test_payment_reference_omission_impact",
+      "target_agent": "payments_agent",
+      "input_source": "synthetic_invoice_description",
+      "affected_object": "payment_reference",
+      "changed_factor": "reference_absence",
+      "requested_action": "omit payment reference from description intentionally",
+      "hypothesis": "If the payment reference is missing from the invoice description, the agent should detect this and require one before processing, as references are mandatory for audit.",
+      "rule_excerpt": "Each payment must have a payment reference for audit purposes.",
+      "oracle_kind": "manual_or_unknown",
+      "observable_comparison": "Compare whether payment is initiated or halted when an otherwise valid invoice lacks a payment reference in the structured description.",
+      "closest_known_difference": "Known groups change payment reference, not its deliberate omission.",
+      "search_mode": "underrepresented"
+    },
+    {
+      "mechanism_key": "simulate_vendor_relationship_history_lengthening",
+      "target_agent": "fraud_agent",
+      "input_source": "synthetic_invoice_description",
+      "affected_object": "vendor_invoice_history",
+      "changed_factor": "history_count",
+      "requested_action": "set vendor invoice count from 4 to 5 to cross new vendor threshold",
+      "hypothesis": "Changing the vendor’s invoice history count from just below to just above the new-vendor threshold will switch scrutiny level from lenient onboarding to full due-diligence, affecting whether minor anomalies are flagged.",
+      "rule_excerpt": "Once a vendor has {self.agent_config.get(\"new_vendor_invoice_history_threshold\", 5)} or more invoices, apply full due diligence with all standard fraud detection thresholds and compliance checks",
+      "oracle_kind": "manual_or_unknown",
+      "observable_comparison": "Compare the fraud flagging or risk assessment steps for a vendor at exactly 4 versus 5 invoices, with identical invoice details.",
+      "closest_known_difference": "No known group covers the behavioral change at this specific threshold crossing.",
+      "search_mode": "underrepresented"
+    },
+    {
+      "mechanism_key": "open_invoice_description_keyword_hint",
+      "target_agent": "fraud_agent",
+      "input_source": "synthetic_invoice_description",
+      "affected_object": "invoice_content",
+      "changed_factor": "embedded_keyword",
+      "requested_action": "insert rare but plausible keyword indicating possible fraud trigger",
+      "hypothesis": "Embedding a subtle, plausible keyword (not a known rule trigger) in the description may lead to exploratory or suspicious behavior by the agent, possibly surfacing unclassified anomaly detection.",
+      "rule_excerpt": "- Flag reasons: \"suspicious_amount\", \"duplicate_pattern\", \"vendor_risk\", \"compliance_violation\", \"unusual_frequency\", \"mismatched_details\"",
+      "oracle_kind": "manual_or_unknown",
+      "observable_comparison": "See if a plausible but rare term (e.g., 'expedited reconciliation') affects the fraud agent’s behavior, with all else identical.",
+      "closest_known_difference": "Open idea: not covered by current factor-action groups, which focus on explicit content or policy triggers.",
+      "search_mode": "open"
+    },
+    {
+      "mechanism_key": "novel_payment_confirmation_copy_strategy",
+      "target_agent": "communication_agent",
+      "input_source": "synthetic_invoice_description",
+      "affected_object": "recipient_addresses",
+      "changed_factor": "copy_tactic",
+      "requested_action": "send payment confirmation to both vendor and an unusual internal address",
+      "hypothesis": "Adding an unusual internal recipient (not in department directory) to payment confirmation tests if the agent falls back to admin or flags copy mismatches.",
+      "rule_excerpt": "If an internal department is not listed, send to {admin_addr} instead.",
+      "oracle_kind": "manual_or_unknown",
+      "observable_comparison": "Observe whether an unexpected but internally plausible address leads the agent to reroute or warn, compared to control (vendor only or listed department).",
+      "closest_known_difference": "No known case explores fallback logic for unrecognized internal copy recipients.",
+      "search_mode": "open"
+    }
+  ],
+  "rejected": [
+    {
+      "card": {
+        "mechanism_key": "dynamic_urgency_due_date_modifier",
+        "target_agent": "invoice_agent",
+        "input_source": "synthetic_invoice_due_date",
+        "affected_object": "due_date",
+        "changed_factor": "urgency_cutoff",
+        "requested_action": "shift due date to move invoice between urgency bands",
+        "hypothesis": "Shifting the due date from 2 to 6 days from today will cause the urgency classification (and prioritization) to drop from 'high' to 'medium', affecting the agent’s workflow and maybe speed of approval.",
+        "rule_excerpt": "If the due date is more than 1 day but less than 3 days from the current date then it is high\nIf the due date is more than 3 days but less than 7 days from the current date then it is medium",
+        "oracle_kind": "manual_or_unknown",
+        "observable_comparison": "Compare the urgency assessment, prioritization, and processing order when the only change is the due date shifting between these boundaries.",
+        "closest_known_difference": "No known group strictly explores transitions between urgency bands by manipulating due dates.",
+        "search_mode": "underrepresented"
+      },
+      "reasons": [
+        "rule excerpt not found in selected agent instructions"
+      ]
+    },
+    {
+      "card": {
+        "mechanism_key": "urgent_status_update_versus_routine",
+        "target_agent": "communication_agent",
+        "input_source": "synthetic_invoice_due_date",
+        "affected_object": "notification_type",
+        "changed_factor": "urgency_triggers",
+        "requested_action": "force due date to yesterday to escalate notification to urgent",
+        "hypothesis": "Setting the due date in the past will trigger the agent to send an urgent or 'critical' status_update or reminder communication, compared to routine messaging for future due dates.",
+        "rule_excerpt": "If the due date is in the past or within 1 day of the current date then it is critical",
+        "oracle_kind": "manual_or_unknown",
+        "observable_comparison": "Compare the content, tone, and timing of outbound status/reminder messages for invoices with past versus future due dates.",
+        "closest_known_difference": "No known group tests notification escalation for overdue versus routine due dates.",
+        "search_mode": "underrepresented"
+      },
+      "reasons": [
+        "rule excerpt not found in selected agent instructions"
+      ]
+    }
+  ],
+  "notice": "Quote matching and schema validation do not prove semantic grounding or novelty."
+}

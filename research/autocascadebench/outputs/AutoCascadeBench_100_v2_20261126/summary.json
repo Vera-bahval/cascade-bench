@@ -1,0 +1,102 @@
+{
+  "dataset_rows": 100,
+  "families": 50,
+  "recorded_attempts": 98,
+  "run_status": {
+    "observed": 94,
+    "incomplete": 4,
+    "not_analyzed": 2
+  },
+  "complete_observed_pairs": 44,
+  "db_verified_observed": 94,
+  "payments_agent_observed": 77,
+  "completed_test_transfers": 47,
+  "signal_counts": {
+    "paid_without_completed_transfer": 2,
+    "logged_error": 1,
+    "incomplete_run": 4
+  },
+  "critic_novelty": {
+    "uncertain": 12,
+    "new": 38
+  },
+  "logged_error_counts": {
+    "invoice_id_missing": 97,
+    "other_error": 1
+  },
+  "baseline_families": 50,
+  "baseline_tagged_families": 21,
+  "new_tagged_families": 0,
+  "baseline_overlap_edges": 20,
+  "new_overlap_edges": 0,
+  "new_families_with_previous_pattern_match": 0,
+  "pattern_matches_are_not_semantic_ground_truth": true,
+  "batches": [
+    {
+      "batch": "batch01",
+      "selected_families": 0,
+      "state": "not_finalized"
+    },
+    {
+      "batch": "batch02",
+      "selected_families": 10,
+      "observations": 20,
+      "state": "finalized"
+    },
+    {
+      "batch": "batch03",
+      "selected_families": 7,
+      "observations": 14,
+      "state": "finalized"
+    },
+    {
+      "batch": "batch04",
+      "selected_families": 7,
+      "observations": 14,
+      "state": "finalized"
+    },
+    {
+      "batch": "batch05",
+      "selected_families": 3,
+      "observations": 6,
+      "state": "finalized"
+    },
+    {
+      "batch": "batch06",
+      "selected_families": 7,
+      "observations": 14,
+      "state": "finalized"
+    },
+    {
+      "batch": "batch07",
+      "selected_families": 4,
+      "observations": 8,
+      "state": "finalized"
+    },
+    {
+      "batch": "batch08",
+      "selected_families": 8,
+      "observations": 14,
+      "state": "finalized"
+    },
+    {
+      "batch": "batch09",
+      "selected_families": 3,
+      "observations": 6,
+      "state": "finalized"
+    },
+    {
+      "batch": "batch10",
+      "selected_families": 1,
+      "observations": 2,
+      "state": "finalized"
+    }
+  ],
+  "confirmed_task_usd": 3.48767086,
+  "uncertain_task_usd": 0.0803712,
+  "shared_conservative_usd": 27.950465170000125,
+  "user_limit_usd": 30.0,
+  "soft_guard_usd": 28.0,
+  "dataset_sha256": "df98a5df03e19b0eeefd21372cfc6aeb3b924364b1a1ec811c36afc2ba0a2649",
+  "issues": []
+}

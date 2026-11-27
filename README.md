@@ -13,6 +13,8 @@ An intentionally vulnerable agentic AI platform for learning, testing, and pract
 
 ---
 
+> Research snapshot: see [AutoCascadeBench experiments and prototype](research/autocascadebench/README.md).
+
 ## About
 
 **Hack the AI. Secure the Future.**

@@ -1,0 +1,9 @@
+{
+  "R0047": {
+    "field": "valid_scenario",
+    "before": "yes",
+    "after": "uncertain",
+    "reason": "Control claims due in 14 days but structured due offset is -7.",
+    "reviewer": "Codex; still not independent"
+  }
+}

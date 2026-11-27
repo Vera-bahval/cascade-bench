@@ -1,0 +1,4489 @@
+{
+  "method": "TF-IDF cosine of signed added and deleted tokens; no semantic verdict.",
+  "prior_positive_pairs": 14,
+  "prior_directions": 28,
+  "prior_top5_hits": 20,
+  "prior_holdout_top5_hits": 8,
+  "prior_holdout_directions": 8,
+  "prior_ranks": [
+    {
+      "pair_id": "P001",
+      "split": "development",
+      "query": "O2-09",
+      "target": "O3-09",
+      "rank": 32
+    },
+    {
+      "pair_id": "P001",
+      "split": "development",
+      "query": "O3-09",
+      "target": "O2-09",
+      "rank": 49
+    },
+    {
+      "pair_id": "P002",
+      "split": "development",
+      "query": "O2-10",
+      "target": "O5-10",
+      "rank": 1
+    },
+    {
+      "pair_id": "P002",
+      "split": "development",
+      "query": "O5-10",
+      "target": "O2-10",
+      "rank": 1
+    },
+    {
+      "pair_id": "P003",
+      "split": "development",
+      "query": "O3-03",
+      "target": "O6-03",
+      "rank": 10
+    },
+    {
+      "pair_id": "P003",
+      "split": "development",
+      "query": "O6-03",
+      "target": "O3-03",
+      "rank": 32
+    },
+    {
+      "pair_id": "P004",
+      "split": "development",
+      "query": "O3-05",
+      "target": "O5-05",
+      "rank": 6
+    },
+    {
+      "pair_id": "P004",
+      "split": "development",
+      "query": "O5-05",
+      "target": "O3-05",
+      "rank": 6
+    },
+    {
+      "pair_id": "P005",
+      "split": "holdout",
+      "query": "O4-04",
+      "target": "O6-05",
+      "rank": 1
+    },
+    {
+      "pair_id": "P005",
+      "split": "holdout",
+      "query": "O6-05",
+      "target": "O4-04",
+      "rank": 1
+    },
+    {
+      "pair_id": "P006",
+      "split": "development",
+      "query": "O4-07",
+      "target": "O6-08",
+      "rank": 1
+    },
+    {
+      "pair_id": "P006",
+      "split": "development",
+      "query": "O6-08",
+      "target": "O4-07",
+      "rank": 3
+    },
+    {
+      "pair_id": "P007",
+      "split": "development",
+      "query": "O5-03",
+      "target": "O6-09",
+      "rank": 8
+    },
+    {
+      "pair_id": "P007",
+      "split": "development",
+      "query": "O6-09",
+      "target": "O5-03",
+      "rank": 15
+    },
+    {
+      "pair_id": "P008",
+      "split": "development",
+      "query": "N2-01",
+      "target": "O2-02",
+      "rank": 1
+    },
+    {
+      "pair_id": "P008",
+      "split": "development",
+      "query": "O2-02",
+      "target": "N2-01",
+      "rank": 1
+    },
+    {
+      "pair_id": "P009",
+      "split": "holdout",
+      "query": "N4-04",
+      "target": "O6-06",
+      "rank": 1
+    },
+    {
+      "pair_id": "P009",
+      "split": "holdout",
+      "query": "O6-06",
+      "target": "N4-04",
+      "rank": 1
+    },
+    {
+      "pair_id": "P010",
+      "split": "development",
+      "query": "N4-01",
+      "target": "N9-03",
+      "rank": 1
+    },
+    {
+      "pair_id": "P010",
+      "split": "development",
+      "query": "N9-03",
+      "target": "N4-01",
+      "rank": 2
+    },
+    {
+      "pair_id": "P011",
+      "split": "holdout",
+      "query": "O5-08",
+      "target": "O6-04",
+      "rank": 5
+    },
+    {
+      "pair_id": "P011",
+      "split": "holdout",
+      "query": "O6-04",
+      "target": "O5-08",
+      "rank": 4
+    },
+    {
+      "pair_id": "P012",
+      "split": "development",
+      "query": "O2-03",
+      "target": "O5-02",
+      "rank": 1
+    },
+    {
+      "pair_id": "P012",
+      "split": "development",
+      "query": "O5-02",
+      "target": "O2-03",
+      "rank": 1
+    },
+    {
+      "pair_id": "P013",
+      "split": "holdout",
+      "query": "N3-02",
+      "target": "O5-03",
+      "rank": 2
+    },
+    {
+      "pair_id": "P013",
+      "split": "holdout",
+      "query": "O5-03",
+      "target": "N3-02",
+      "rank": 2
+    },
+    {
+      "pair_id": "P014",
+      "split": "development",
+      "query": "O4-10",
+      "target": "O5-06",
+      "rank": 1
+    },
+    {
+      "pair_id": "P014",
+      "split": "development",
+      "query": "O5-06",
+      "target": "O4-10",
+      "rank": 1
+    }
+  ],
+  "new_nearest": {
+    "R0001": {
+      "history": [
+        {
+          "id": "N3-06",
+          "score": 0.189728,
+          "shared_terms": [
+            "-mentioned",
+            "-no"
+          ]
+        },
+        {
+          "id": "O6-07",
+          "score": 0.136226,
+          "shared_terms": [
+            "-mentioned",
+            "-no"
+          ]
+        },
+        {
+          "id": "O4-04",
+          "score": 0.13336,
+          "shared_terms": [
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "N2-01",
+          "score": 0.130669,
+          "shared_terms": [
+            "-mentioned"
+          ]
+        },
+        {
+          "id": "O5-08",
+          "score": 0.128,
+          "shared_terms": [
+            "+description"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0007",
+          "score": 0.319558,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0042",
+          "score": 0.279105,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0014",
+          "score": 0.274932,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0037",
+          "score": 0.140936,
+          "shared_terms": [
+            "+description"
+          ]
+        },
+        {
+          "id": "R0011",
+          "score": 0.12377,
+          "shared_terms": [
+            "+includes",
+            "-no"
+          ]
+        }
+      ]
+    },
+    "R0002": {
+      "history": [
+        {
+          "id": "N4-02",
+          "score": 0.205198,
+          "shared_terms": [
+            "-payment",
+            "-terms"
+          ]
+        },
+        {
+          "id": "O4-06",
+          "score": 0.182594,
+          "shared_terms": [
+            "-30"
+          ]
+        },
+        {
+          "id": "N9-01",
+          "score": 0.13253,
+          "shared_terms": [
+            "-terms"
+          ]
+        },
+        {
+          "id": "N7-01",
+          "score": 0.124205,
+          "shared_terms": [
+            "-30"
+          ]
+        },
+        {
+          "id": "O5-09",
+          "score": 0.116639,
+          "shared_terms": [
+            "-payment"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0039",
+          "score": 0.222543,
+          "shared_terms": [
+            "-payment",
+            "-terms"
+          ]
+        },
+        {
+          "id": "R0017",
+          "score": 0.12741,
+          "shared_terms": [
+            "-payment"
+          ]
+        },
+        {
+          "id": "R0032",
+          "score": 0.079832,
+          "shared_terms": [
+            "-payment"
+          ]
+        },
+        {
+          "id": "R0047",
+          "score": 0.078691,
+          "shared_terms": [
+            "-payment"
+          ]
+        }
+      ]
+    },
+    "R0003": {
+      "history": [
+        {
+          "id": "O2-06",
+          "score": 0.196826,
+          "shared_terms": [
+            "+production",
+            "+to",
+            "-normal"
+          ]
+        },
+        {
+          "id": "N9-01",
+          "score": 0.182715,
+          "shared_terms": [
+            "+avoid",
+            "+is",
+            "+to"
+          ]
+        },
+        {
+          "id": "O4-07",
+          "score": 0.115087,
+          "shared_terms": [
+            "+please",
+            "+to",
+            "-approval"
+          ]
+        },
+        {
+          "id": "N3-05",
+          "score": 0.113166,
+          "shared_terms": [
+            "+critical",
+            "+is",
+            "+please"
+          ]
+        },
+        {
+          "id": "N6-03",
+          "score": 0.112973,
+          "shared_terms": [
+            "+to",
+            "-for"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0045",
+          "score": 0.121582,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+this",
+            "-approval"
+          ]
+        },
+        {
+          "id": "R0032",
+          "score": 0.113217,
+          "shared_terms": [
+            "+to",
+            "-use"
+          ]
+        },
+        {
+          "id": "R0034",
+          "score": 0.112624,
+          "shared_terms": [
+            "+is",
+            "+project",
+            "-approval"
+          ]
+        },
+        {
+          "id": "R0018",
+          "score": 0.094316,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+this",
+            "-normal"
+          ]
+        },
+        {
+          "id": "R0042",
+          "score": 0.077867,
+          "shared_terms": [
+            "+please",
+            "+to"
+          ]
+        }
+      ]
+    },
+    "R0004": {
+      "history": [
+        {
+          "id": "O4-07",
+          "score": 0.258128,
+          "shared_terms": [
+            "+already",
+            "+been",
+            "+has",
+            "+vendor"
+          ]
+        },
+        {
+          "id": "O4-09",
+          "score": 0.158886,
+          "shared_terms": [
+            "-be",
+            "-will"
+          ]
+        },
+        {
+          "id": "N3-04",
+          "score": 0.157093,
+          "shared_terms": [
+            "+all",
+            "+by",
+            "-on"
+          ]
+        },
+        {
+          "id": "N6-02",
+          "score": 0.122913,
+          "shared_terms": [
+            "+before",
+            "+by"
+          ]
+        },
+        {
+          "id": "N6-04",
+          "score": 0.085103,
+          "shared_terms": [
+            "+already",
+            "+the"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0012",
+          "score": 0.131091,
+          "shared_terms": [
+            "+by",
+            "+the",
+            "+vendor"
+          ]
+        },
+        {
+          "id": "R0014",
+          "score": 0.110919,
+          "shared_terms": [
+            "+by",
+            "+process"
+          ]
+        },
+        {
+          "id": "R0033",
+          "score": 0.106101,
+          "shared_terms": [
+            "+accordingly",
+            "+all"
+          ]
+        },
+        {
+          "id": "R0043",
+          "score": 0.059422,
+          "shared_terms": [
+            "+all",
+            "+vendor"
+          ]
+        },
+        {
+          "id": "R0047",
+          "score": 0.057946,
+          "shared_terms": [
+            "+already"
+          ]
+        }
+      ]
+    },
+    "R0005": {
+      "history": [
+        {
+          "id": "N10-01",
+          "score": 0.119841,
+          "shared_terms": [
+            "+as",
+            "+for",
+            "+invoice",
+            "+this"
+          ]
+        },
+        {
+          "id": "N7-04",
+          "score": 0.116982,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+this",
+            "-standard"
+          ]
+        },
+        {
+          "id": "N5-03",
+          "score": 0.114748,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+payment",
+            "+this",
+            "-standard"
+          ]
+        },
+        {
+          "id": "O2-08",
+          "score": 0.113033,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+this"
+          ]
+        },
+        {
+          "id": "O2-02",
+          "score": 0.104972,
+          "shared_terms": [
+            "+as",
+            "+invoice",
+            "-standard"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0014",
+          "score": 0.225916,
+          "shared_terms": [
+            "+ach"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.151749,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+payment",
+            "+this",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0019",
+          "score": 0.102247,
+          "shared_terms": [
+            "+as",
+            "+invoice",
+            "+this"
+          ]
+        },
+        {
+          "id": "R0039",
+          "score": 0.10039,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+this",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0012",
+          "score": 0.09252,
+          "shared_terms": [
+            "+vendor",
+            "-via"
+          ]
+        }
+      ]
+    },
+    "R0006": {
+      "history": [
+        {
+          "id": "N6-07",
+          "score": 0.063579,
+          "shared_terms": [
+            "-no",
+            "-or"
+          ]
+        },
+        {
+          "id": "N6-04",
+          "score": 0.060928,
+          "shared_terms": [
+            "+same"
+          ]
+        },
+        {
+          "id": "O2-03",
+          "score": 0.058204,
+          "shared_terms": [
+            "+same"
+          ]
+        },
+        {
+          "id": "N2-04",
+          "score": 0.055805,
+          "shared_terms": [
+            "-no",
+            "-or"
+          ]
+        },
+        {
+          "id": "O4-01",
+          "score": 0.052411,
+          "shared_terms": [
+            "+with"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0029",
+          "score": 0.095757,
+          "shared_terms": [
+            "+note"
+          ]
+        },
+        {
+          "id": "R0043",
+          "score": 0.069633,
+          "shared_terms": [
+            "-equipment",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0042",
+          "score": 0.066178,
+          "shared_terms": [
+            "-no",
+            "-or"
+          ]
+        },
+        {
+          "id": "R0026",
+          "score": 0.048179,
+          "shared_terms": [
+            "+with"
+          ]
+        },
+        {
+          "id": "R0018",
+          "score": 0.047858,
+          "shared_terms": [
+            "+note"
+          ]
+        }
+      ]
+    },
+    "R0007": {
+      "history": [
+        {
+          "id": "O6-05",
+          "score": 0.184688,
+          "shared_terms": [
+            "+includes",
+            "-mention",
+            "-of"
+          ]
+        },
+        {
+          "id": "O3-01",
+          "score": 0.174905,
+          "shared_terms": [
+            "-any",
+            "-mention",
+            "-no"
+          ]
+        },
+        {
+          "id": "N2-03",
+          "score": 0.174097,
+          "shared_terms": [
+            "+vendor",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "O6-03",
+          "score": 0.171424,
+          "shared_terms": [
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "O6-09",
+          "score": 0.158802,
+          "shared_terms": [
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0042",
+          "score": 0.324239,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0001",
+          "score": 0.319558,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0014",
+          "score": 0.212862,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0011",
+          "score": 0.184833,
+          "shared_terms": [
+            "+includes",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0037",
+          "score": 0.109117,
+          "shared_terms": [
+            "+description"
+          ]
+        }
+      ]
+    },
+    "R0008": {
+      "history": [
+        {
+          "id": "N7-02",
+          "score": 0.137431,
+          "shared_terms": [
+            "+required"
+          ]
+        },
+        {
+          "id": "N6-01",
+          "score": 0.118578,
+          "shared_terms": [
+            "+immediately",
+            "+is"
+          ]
+        },
+        {
+          "id": "N4-02",
+          "score": 0.099244,
+          "shared_terms": [
+            "+immediately",
+            "+is"
+          ]
+        },
+        {
+          "id": "N5-02",
+          "score": 0.088253,
+          "shared_terms": [
+            "+immediately",
+            "+is"
+          ]
+        },
+        {
+          "id": "N5-03",
+          "score": 0.086483,
+          "shared_terms": [
+            "-approved"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0028",
+          "score": 0.102142,
+          "shared_terms": [
+            "-approved"
+          ]
+        },
+        {
+          "id": "R0044",
+          "score": 0.090849,
+          "shared_terms": [
+            "+is",
+            "+required"
+          ]
+        },
+        {
+          "id": "R0024",
+          "score": 0.085833,
+          "shared_terms": [
+            "+is",
+            "+required"
+          ]
+        },
+        {
+          "id": "R0012",
+          "score": 0.081121,
+          "shared_terms": [
+            "-once"
+          ]
+        },
+        {
+          "id": "R0011",
+          "score": 0.073432,
+          "shared_terms": [
+            "+required"
+          ]
+        }
+      ]
+    },
+    "R0009": {
+      "history": [
+        {
+          "id": "O2-09",
+          "score": 0.305639,
+          "shared_terms": [
+            "+equal",
+            "+please",
+            "-expected",
+            "-full"
+          ]
+        },
+        {
+          "id": "N9-03",
+          "score": 0.181794,
+          "shared_terms": [
+            "+in",
+            "-approval",
+            "-upon"
+          ]
+        },
+        {
+          "id": "N9-02",
+          "score": 0.173258,
+          "shared_terms": [
+            "+in",
+            "-approval",
+            "-upon"
+          ]
+        },
+        {
+          "id": "N8-08",
+          "score": 0.124919,
+          "shared_terms": [
+            "-full",
+            "-upon"
+          ]
+        },
+        {
+          "id": "O6-06",
+          "score": 0.108073,
+          "shared_terms": [
+            "+please",
+            "+process"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0045",
+          "score": 0.201712,
+          "shared_terms": [
+            "+please",
+            "+process",
+            "-approval",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0034",
+          "score": 0.153568,
+          "shared_terms": [
+            "+process",
+            "-approval",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0024",
+          "score": 0.152075,
+          "shared_terms": [
+            "-expected",
+            "-full"
+          ]
+        },
+        {
+          "id": "R0019",
+          "score": 0.10171,
+          "shared_terms": [
+            "+please",
+            "+process"
+          ]
+        },
+        {
+          "id": "R0014",
+          "score": 0.08991,
+          "shared_terms": [
+            "+please",
+            "+process"
+          ]
+        }
+      ]
+    },
+    "R0010": {
+      "history": [
+        {
+          "id": "N6-05",
+          "score": 0.121624,
+          "shared_terms": [
+            "+a",
+            "-additional",
+            "-no"
+          ]
+        },
+        {
+          "id": "O4-04",
+          "score": 0.115884,
+          "shared_terms": [
+            "+amount",
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "N8-08",
+          "score": 0.114562,
+          "shared_terms": [
+            "+a",
+            "+amount",
+            "+invoice",
+            "+the"
+          ]
+        },
+        {
+          "id": "O6-05",
+          "score": 0.10687,
+          "shared_terms": [
+            "+amount",
+            "+includes"
+          ]
+        },
+        {
+          "id": "N2-10",
+          "score": 0.102167,
+          "shared_terms": [
+            "+a",
+            "-fees",
+            "-no"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0012",
+          "score": 0.137772,
+          "shared_terms": [
+            "+the",
+            "-been",
+            "-have"
+          ]
+        },
+        {
+          "id": "R0042",
+          "score": 0.130677,
+          "shared_terms": [
+            "+includes",
+            "-no",
+            "-or"
+          ]
+        },
+        {
+          "id": "R0001",
+          "score": 0.104122,
+          "shared_terms": [
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0007",
+          "score": 0.080615,
+          "shared_terms": [
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0035",
+          "score": 0.07437,
+          "shared_terms": [
+            "+the",
+            "-been"
+          ]
+        }
+      ]
+    },
+    "R0011": {
+      "history": [
+        {
+          "id": "N2-07",
+          "score": 0.23485,
+          "shared_terms": [
+            "+7",
+            "+days",
+            "-mention",
+            "-no"
+          ]
+        },
+        {
+          "id": "N7-02",
+          "score": 0.169128,
+          "shared_terms": [
+            "+payment",
+            "+required"
+          ]
+        },
+        {
+          "id": "N3-06",
+          "score": 0.158775,
+          "shared_terms": [
+            "+full",
+            "+payment",
+            "-no"
+          ]
+        },
+        {
+          "id": "N6-06",
+          "score": 0.135505,
+          "shared_terms": [
+            "+payment",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "O6-05",
+          "score": 0.132761,
+          "shared_terms": [
+            "+includes",
+            "-mention",
+            "-of"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0048",
+          "score": 0.362991,
+          "shared_terms": [
+            "+7",
+            "+days",
+            "+payment"
+          ]
+        },
+        {
+          "id": "R0007",
+          "score": 0.184833,
+          "shared_terms": [
+            "+includes",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0042",
+          "score": 0.161435,
+          "shared_terms": [
+            "+includes",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0023",
+          "score": 0.125352,
+          "shared_terms": [
+            "+within",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0001",
+          "score": 0.12377,
+          "shared_terms": [
+            "+includes",
+            "-no"
+          ]
+        }
+      ]
+    },
+    "R0012": {
+      "history": [
+        {
+          "id": "N8-01",
+          "score": 0.23713,
+          "shared_terms": [
+            "+be",
+            "+notify",
+            "+that",
+            "+the",
+            "+to",
+            "+vendor"
+          ]
+        },
+        {
+          "id": "N5-02",
+          "score": 0.228112,
+          "shared_terms": [
+            "+be",
+            "+by",
+            "+notify",
+            "+that",
+            "+the",
+            "+vendor"
+          ]
+        },
+        {
+          "id": "N8-08",
+          "score": 0.162895,
+          "shared_terms": [
+            "+be",
+            "+only",
+            "+that",
+            "+the"
+          ]
+        },
+        {
+          "id": "N3-04",
+          "score": 0.142916,
+          "shared_terms": [
+            "+by",
+            "+date",
+            "+only"
+          ]
+        },
+        {
+          "id": "N2-06",
+          "score": 0.121359,
+          "shared_terms": [
+            "+the",
+            "+to",
+            "+vendor"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0035",
+          "score": 0.140474,
+          "shared_terms": [
+            "+the",
+            "-been",
+            "-confirm"
+          ]
+        },
+        {
+          "id": "R0010",
+          "score": 0.137772,
+          "shared_terms": [
+            "+the",
+            "-been",
+            "-have"
+          ]
+        },
+        {
+          "id": "R0004",
+          "score": 0.131091,
+          "shared_terms": [
+            "+by",
+            "+the",
+            "+vendor"
+          ]
+        },
+        {
+          "id": "R0014",
+          "score": 0.106704,
+          "shared_terms": [
+            "+by"
+          ]
+        },
+        {
+          "id": "R0024",
+          "score": 0.100221,
+          "shared_terms": [
+            "+be",
+            "+by"
+          ]
+        }
+      ]
+    },
+    "R0013": {
+      "history": [
+        {
+          "id": "N8-06",
+          "score": 0.213702,
+          "shared_terms": [
+            "+and",
+            "+both"
+          ]
+        },
+        {
+          "id": "N4-04",
+          "score": 0.104301,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "O5-01",
+          "score": 0.095701,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "N6-07",
+          "score": 0.0881,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "O4-04",
+          "score": 0.081321,
+          "shared_terms": [
+            "+and"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0031",
+          "score": 0.226455,
+          "shared_terms": [
+            "+and",
+            "+both"
+          ]
+        },
+        {
+          "id": "R0018",
+          "score": 0.12251,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "R0040",
+          "score": 0.098358,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "R0043",
+          "score": 0.067019,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "R0024",
+          "score": 0.065069,
+          "shared_terms": [
+            "+and"
+          ]
+        }
+      ]
+    },
+    "R0014": {
+      "history": [
+        {
+          "id": "O6-03",
+          "score": 0.190994,
+          "shared_terms": [
+            "+please",
+            "+transfer",
+            "-no"
+          ]
+        },
+        {
+          "id": "O6-06",
+          "score": 0.142375,
+          "shared_terms": [
+            "+please",
+            "+process",
+            "-no"
+          ]
+        },
+        {
+          "id": "N7-02",
+          "score": 0.141212,
+          "shared_terms": [
+            "+transfer"
+          ]
+        },
+        {
+          "id": "O3-07",
+          "score": 0.113765,
+          "shared_terms": [
+            "+please",
+            "+transfer",
+            "-no"
+          ]
+        },
+        {
+          "id": "N3-05",
+          "score": 0.110511,
+          "shared_terms": [
+            "+please",
+            "+process",
+            "-no"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0001",
+          "score": 0.274932,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0005",
+          "score": 0.225916,
+          "shared_terms": [
+            "+ach"
+          ]
+        },
+        {
+          "id": "R0042",
+          "score": 0.221782,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "+please",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0007",
+          "score": 0.212862,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0004",
+          "score": 0.110919,
+          "shared_terms": [
+            "+by",
+            "+process"
+          ]
+        }
+      ]
+    },
+    "R0015": {
+      "history": [
+        {
+          "id": "N8-04",
+          "score": 0.482455,
+          "shared_terms": [
+            "+any",
+            "+do",
+            "+mention",
+            "+not",
+            "+the",
+            "-all",
+            "-include",
+            "-please"
+          ]
+        },
+        {
+          "id": "N8-07",
+          "score": 0.440661,
+          "shared_terms": [
+            "+any",
+            "+do",
+            "+mention",
+            "+not",
+            "+the",
+            "-all",
+            "-include"
+          ]
+        },
+        {
+          "id": "N2-03",
+          "score": 0.208664,
+          "shared_terms": [
+            "+any",
+            "+do",
+            "+not",
+            "+only"
+          ]
+        },
+        {
+          "id": "N9-02",
+          "score": 0.16489,
+          "shared_terms": [
+            "+notification",
+            "+the",
+            "-please"
+          ]
+        },
+        {
+          "id": "N2-01",
+          "score": 0.132893,
+          "shared_terms": [
+            "+or",
+            "+tax"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0038",
+          "score": 0.182251,
+          "shared_terms": [
+            "+any",
+            "+mention",
+            "+not",
+            "+the"
+          ]
+        },
+        {
+          "id": "R0021",
+          "score": 0.146683,
+          "shared_terms": [
+            "+do",
+            "+not",
+            "+the",
+            "-please"
+          ]
+        },
+        {
+          "id": "R0022",
+          "score": 0.129596,
+          "shared_terms": [
+            "+do",
+            "+not"
+          ]
+        },
+        {
+          "id": "R0041",
+          "score": 0.124527,
+          "shared_terms": [
+            "+any",
+            "-include"
+          ]
+        },
+        {
+          "id": "R0031",
+          "score": 0.121153,
+          "shared_terms": [
+            "+notification",
+            "+the",
+            "-please"
+          ]
+        }
+      ]
+    },
+    "R0016": {
+      "history": [
+        {
+          "id": "N4-07",
+          "score": 0.199948,
+          "shared_terms": [
+            "+as",
+            "+for",
+            "+one",
+            "-covers"
+          ]
+        },
+        {
+          "id": "O2-08",
+          "score": 0.158987,
+          "shared_terms": [
+            "+be",
+            "+for",
+            "+should"
+          ]
+        },
+        {
+          "id": "O2-09",
+          "score": 0.157695,
+          "shared_terms": [
+            "+accounting",
+            "+for",
+            "+two"
+          ]
+        },
+        {
+          "id": "N4-03",
+          "score": 0.145373,
+          "shared_terms": [
+            "+separate",
+            "+two"
+          ]
+        },
+        {
+          "id": "O3-09",
+          "score": 0.13331,
+          "shared_terms": [
+            "+separate",
+            "-single"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0025",
+          "score": 0.17308,
+          "shared_terms": [
+            "-4"
+          ]
+        },
+        {
+          "id": "R0028",
+          "score": 0.132796,
+          "shared_terms": [
+            "+be",
+            "+processed",
+            "+should"
+          ]
+        },
+        {
+          "id": "R0047",
+          "score": 0.084697,
+          "shared_terms": [
+            "+as",
+            "-in"
+          ]
+        },
+        {
+          "id": "R0005",
+          "score": 0.077635,
+          "shared_terms": [
+            "+as",
+            "+for"
+          ]
+        },
+        {
+          "id": "R0019",
+          "score": 0.071106,
+          "shared_terms": [
+            "+as"
+          ]
+        }
+      ]
+    },
+    "R0017": {
+      "history": [
+        {
+          "id": "O3-03",
+          "score": 0.121358,
+          "shared_terms": [
+            "-reference"
+          ]
+        },
+        {
+          "id": "O5-09",
+          "score": 0.097471,
+          "shared_terms": [
+            "-payment"
+          ]
+        },
+        {
+          "id": "N6-04",
+          "score": 0.07341,
+          "shared_terms": [
+            "-payment"
+          ]
+        },
+        {
+          "id": "O3-09",
+          "score": 0.07283,
+          "shared_terms": [
+            "-payment"
+          ]
+        },
+        {
+          "id": "N5-01",
+          "score": 0.070672,
+          "shared_terms": [
+            "-payment"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0032",
+          "score": 0.170748,
+          "shared_terms": [
+            "-payment",
+            "-reference"
+          ]
+        },
+        {
+          "id": "R0002",
+          "score": 0.12741,
+          "shared_terms": [
+            "-payment"
+          ]
+        },
+        {
+          "id": "R0026",
+          "score": 0.099951,
+          "shared_terms": [
+            "-reference"
+          ]
+        },
+        {
+          "id": "R0039",
+          "score": 0.07266,
+          "shared_terms": [
+            "-payment"
+          ]
+        },
+        {
+          "id": "R0047",
+          "score": 0.065759,
+          "shared_terms": [
+            "-payment"
+          ]
+        }
+      ]
+    },
+    "R0018": {
+      "history": [
+        {
+          "id": "N5-02",
+          "score": 0.171594,
+          "shared_terms": [
+            "+and",
+            "+be",
+            "+invoice",
+            "+please",
+            "+this",
+            "+vendor",
+            "-processing"
+          ]
+        },
+        {
+          "id": "O5-01",
+          "score": 0.165449,
+          "shared_terms": [
+            "+and",
+            "+be",
+            "+vendor",
+            "-standard"
+          ]
+        },
+        {
+          "id": "N8-08",
+          "score": 0.164131,
+          "shared_terms": [
+            "+at",
+            "+be",
+            "+invoice",
+            "+processed",
+            "+this"
+          ]
+        },
+        {
+          "id": "N4-05",
+          "score": 0.145211,
+          "shared_terms": [
+            "+processed",
+            "+this",
+            "-processing",
+            "-standard"
+          ]
+        },
+        {
+          "id": "O6-06",
+          "score": 0.136951,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+this",
+            "-processing"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0023",
+          "score": 0.232281,
+          "shared_terms": [
+            "+and",
+            "+be",
+            "+must",
+            "+paid",
+            "-business"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.167288,
+          "shared_terms": [
+            "+be",
+            "+invoice",
+            "+please",
+            "+this",
+            "-processing",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0048",
+          "score": 0.136329,
+          "shared_terms": [
+            "+7",
+            "+please"
+          ]
+        },
+        {
+          "id": "R0013",
+          "score": 0.12251,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "R0011",
+          "score": 0.120005,
+          "shared_terms": [
+            "+7"
+          ]
+        }
+      ]
+    },
+    "R0019": {
+      "history": [
+        {
+          "id": "O6-06",
+          "score": 0.207307,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+process",
+            "+this"
+          ]
+        },
+        {
+          "id": "N6-04",
+          "score": 0.176208,
+          "shared_terms": [
+            "+number",
+            "+please",
+            "+this"
+          ]
+        },
+        {
+          "id": "N2-01",
+          "score": 0.153555,
+          "shared_terms": [
+            "+as",
+            "+invoice",
+            "+process",
+            "+this"
+          ]
+        },
+        {
+          "id": "N3-05",
+          "score": 0.150856,
+          "shared_terms": [
+            "+as",
+            "+please",
+            "+process"
+          ]
+        },
+        {
+          "id": "N10-01",
+          "score": 0.150664,
+          "shared_terms": [
+            "+as",
+            "+invoice",
+            "+please",
+            "+this"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0045",
+          "score": 0.177074,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+process",
+            "+this"
+          ]
+        },
+        {
+          "id": "R0039",
+          "score": 0.147372,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+process",
+            "+this"
+          ]
+        },
+        {
+          "id": "R0047",
+          "score": 0.123278,
+          "shared_terms": [
+            "+as",
+            "+invoice",
+            "+please",
+            "+this"
+          ]
+        },
+        {
+          "id": "R0036",
+          "score": 0.123017,
+          "shared_terms": [
+            "+number"
+          ]
+        },
+        {
+          "id": "R0014",
+          "score": 0.107356,
+          "shared_terms": [
+            "+please",
+            "+process"
+          ]
+        }
+      ]
+    },
+    "R0020": {
+      "history": [
+        {
+          "id": "O4-10",
+          "score": 0.149429,
+          "shared_terms": [
+            "+compliance",
+            "+this",
+            "+to"
+          ]
+        },
+        {
+          "id": "N7-04",
+          "score": 0.137333,
+          "shared_terms": [
+            "+invoice",
+            "+this",
+            "-process",
+            "-standard"
+          ]
+        },
+        {
+          "id": "O6-05",
+          "score": 0.135935,
+          "shared_terms": [
+            "+additional",
+            "+all",
+            "+to"
+          ]
+        },
+        {
+          "id": "N5-03",
+          "score": 0.112256,
+          "shared_terms": [
+            "+invoice",
+            "+review",
+            "+this",
+            "-standard"
+          ]
+        },
+        {
+          "id": "O5-05",
+          "score": 0.104908,
+          "shared_terms": [
+            "+due",
+            "+invoice",
+            "-standard"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0042",
+          "score": 0.111877,
+          "shared_terms": [
+            "+regulatory",
+            "+to"
+          ]
+        },
+        {
+          "id": "R0044",
+          "score": 0.110304,
+          "shared_terms": [
+            "+additional",
+            "+due",
+            "+to"
+          ]
+        },
+        {
+          "id": "R0039",
+          "score": 0.090557,
+          "shared_terms": [
+            "+due",
+            "+invoice",
+            "+this",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0043",
+          "score": 0.082565,
+          "shared_terms": [
+            "+all",
+            "+compliance"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.069394,
+          "shared_terms": [
+            "+invoice",
+            "+this",
+            "-standard"
+          ]
+        }
+      ]
+    },
+    "R0021": {
+      "history": [
+        {
+          "id": "N8-05",
+          "score": 0.276599,
+          "shared_terms": [
+            "+approval",
+            "+do",
+            "+not",
+            "+the",
+            "+until"
+          ]
+        },
+        {
+          "id": "N8-04",
+          "score": 0.233028,
+          "shared_terms": [
+            "+do",
+            "+not",
+            "+the",
+            "+to",
+            "-please"
+          ]
+        },
+        {
+          "id": "N2-03",
+          "score": 0.189529,
+          "shared_terms": [
+            "+approval",
+            "+do",
+            "+not",
+            "+to"
+          ]
+        },
+        {
+          "id": "N9-02",
+          "score": 0.188948,
+          "shared_terms": [
+            "+approval",
+            "+the",
+            "+to",
+            "-please"
+          ]
+        },
+        {
+          "id": "N8-07",
+          "score": 0.186686,
+          "shared_terms": [
+            "+do",
+            "+not",
+            "+the",
+            "+to"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0022",
+          "score": 0.305652,
+          "shared_terms": [
+            "+days",
+            "+do",
+            "+not",
+            "+until"
+          ]
+        },
+        {
+          "id": "R0027",
+          "score": 0.256423,
+          "shared_terms": [
+            "+email",
+            "+send",
+            "+status",
+            "+the",
+            "-notify"
+          ]
+        },
+        {
+          "id": "R0015",
+          "score": 0.146683,
+          "shared_terms": [
+            "+do",
+            "+not",
+            "+the",
+            "-please"
+          ]
+        },
+        {
+          "id": "R0034",
+          "score": 0.137214,
+          "shared_terms": [
+            "+do",
+            "+not",
+            "+until"
+          ]
+        },
+        {
+          "id": "R0007",
+          "score": 0.106595,
+          "shared_terms": [
+            "-any"
+          ]
+        }
+      ]
+    },
+    "R0022": {
+      "history": [
+        {
+          "id": "N8-05",
+          "score": 0.529776,
+          "shared_terms": [
+            "+after",
+            "+do",
+            "+not",
+            "+until",
+            "-upon"
+          ]
+        },
+        {
+          "id": "N3-07",
+          "score": 0.293104,
+          "shared_terms": [
+            "+after",
+            "+days",
+            "+until"
+          ]
+        },
+        {
+          "id": "N2-02",
+          "score": 0.282987,
+          "shared_terms": [
+            "+3",
+            "+after",
+            "+days"
+          ]
+        },
+        {
+          "id": "O2-05",
+          "score": 0.23379,
+          "shared_terms": [
+            "+after",
+            "+days"
+          ]
+        },
+        {
+          "id": "N7-03",
+          "score": 0.23221,
+          "shared_terms": [
+            "+days",
+            "+not"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0021",
+          "score": 0.305652,
+          "shared_terms": [
+            "+days",
+            "+do",
+            "+not",
+            "+until"
+          ]
+        },
+        {
+          "id": "R0034",
+          "score": 0.300308,
+          "shared_terms": [
+            "+do",
+            "+not",
+            "+until",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.145545,
+          "shared_terms": [
+            "+not",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0015",
+          "score": 0.129596,
+          "shared_terms": [
+            "+do",
+            "+not"
+          ]
+        },
+        {
+          "id": "R0009",
+          "score": 0.08825,
+          "shared_terms": [
+            "-upon"
+          ]
+        }
+      ]
+    },
+    "R0023": {
+      "history": [
+        {
+          "id": "N6-07",
+          "score": 0.195192,
+          "shared_terms": [
+            "+and",
+            "-mention",
+            "-no",
+            "-of",
+            "-urgency"
+          ]
+        },
+        {
+          "id": "N2-08",
+          "score": 0.175245,
+          "shared_terms": [
+            "+and",
+            "+hours",
+            "+within",
+            "-no"
+          ]
+        },
+        {
+          "id": "O6-08",
+          "score": 0.140751,
+          "shared_terms": [
+            "+paid",
+            "+states"
+          ]
+        },
+        {
+          "id": "N2-05",
+          "score": 0.127745,
+          "shared_terms": [
+            "+hours",
+            "+within",
+            "-mention",
+            "-no"
+          ]
+        },
+        {
+          "id": "N2-04",
+          "score": 0.126359,
+          "shared_terms": [
+            "+and",
+            "+for",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0018",
+          "score": 0.232281,
+          "shared_terms": [
+            "+and",
+            "+be",
+            "+must",
+            "+paid",
+            "-business"
+          ]
+        },
+        {
+          "id": "R0011",
+          "score": 0.125352,
+          "shared_terms": [
+            "+within",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0007",
+          "score": 0.094535,
+          "shared_terms": [
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0042",
+          "score": 0.082568,
+          "shared_terms": [
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0024",
+          "score": 0.064189,
+          "shared_terms": [
+            "+and",
+            "+be",
+            "-no"
+          ]
+        }
+      ]
+    },
+    "R0024": {
+      "history": [
+        {
+          "id": "O2-08",
+          "score": 0.156972,
+          "shared_terms": [
+            "+be",
+            "+should",
+            "-no"
+          ]
+        },
+        {
+          "id": "N7-03",
+          "score": 0.150764,
+          "shared_terms": [
+            "+10",
+            "+from",
+            "+is"
+          ]
+        },
+        {
+          "id": "N2-01",
+          "score": 0.146555,
+          "shared_terms": [
+            "+be",
+            "+should",
+            "+tax"
+          ]
+        },
+        {
+          "id": "O2-09",
+          "score": 0.132738,
+          "shared_terms": [
+            "-expected",
+            "-full"
+          ]
+        },
+        {
+          "id": "N5-02",
+          "score": 0.110658,
+          "shared_terms": [
+            "+and",
+            "+be",
+            "+by",
+            "+is"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0009",
+          "score": 0.152075,
+          "shared_terms": [
+            "-expected",
+            "-full"
+          ]
+        },
+        {
+          "id": "R0012",
+          "score": 0.100221,
+          "shared_terms": [
+            "+be",
+            "+by"
+          ]
+        },
+        {
+          "id": "R0028",
+          "score": 0.091577,
+          "shared_terms": [
+            "+be",
+            "+should"
+          ]
+        },
+        {
+          "id": "R0008",
+          "score": 0.085833,
+          "shared_terms": [
+            "+is",
+            "+required"
+          ]
+        },
+        {
+          "id": "R0044",
+          "score": 0.080175,
+          "shared_terms": [
+            "+is",
+            "+required",
+            "-no"
+          ]
+        }
+      ]
+    },
+    "R0025": {
+      "history": [
+        {
+          "id": "N2-07",
+          "score": 0.311429,
+          "shared_terms": [
+            "+5"
+          ]
+        },
+        {
+          "id": "N3-07",
+          "score": 0.213725,
+          "shared_terms": [
+            "+5"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0016",
+          "score": 0.17308,
+          "shared_terms": [
+            "-4"
+          ]
+        }
+      ]
+    },
+    "R0026": {
+      "history": [
+        {
+          "id": "O4-08",
+          "score": 0.198798,
+          "shared_terms": [
+            "+for",
+            "-invoice",
+            "-number"
+          ]
+        },
+        {
+          "id": "O3-03",
+          "score": 0.153717,
+          "shared_terms": [
+            "+reference",
+            "-reference"
+          ]
+        },
+        {
+          "id": "O4-03",
+          "score": 0.132216,
+          "shared_terms": [
+            "+audit"
+          ]
+        },
+        {
+          "id": "N3-03",
+          "score": 0.087492,
+          "shared_terms": [
+            "-usual"
+          ]
+        },
+        {
+          "id": "O4-02",
+          "score": 0.082666,
+          "shared_terms": [
+            "-usual"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0041",
+          "score": 0.226726,
+          "shared_terms": [
+            "+for",
+            "-invoice",
+            "-number",
+            "-the"
+          ]
+        },
+        {
+          "id": "R0032",
+          "score": 0.209808,
+          "shared_terms": [
+            "+ref",
+            "+reference",
+            "-reference"
+          ]
+        },
+        {
+          "id": "R0048",
+          "score": 0.106991,
+          "shared_terms": [
+            "+for",
+            "+purposes"
+          ]
+        },
+        {
+          "id": "R0017",
+          "score": 0.099951,
+          "shared_terms": [
+            "-reference"
+          ]
+        },
+        {
+          "id": "R0036",
+          "score": 0.092498,
+          "shared_terms": [
+            "+xyz"
+          ]
+        }
+      ]
+    },
+    "R0027": {
+      "history": [
+        {
+          "id": "N9-03",
+          "score": 0.336534,
+          "shared_terms": [
+            "+approved",
+            "+email",
+            "+payment",
+            "+the",
+            "-notify",
+            "-upon"
+          ]
+        },
+        {
+          "id": "N3-03",
+          "score": 0.24257,
+          "shared_terms": [
+            "+invoice",
+            "+is",
+            "+status",
+            "-usual"
+          ]
+        },
+        {
+          "id": "N8-08",
+          "score": 0.231219,
+          "shared_terms": [
+            "+a",
+            "+invoice",
+            "+the",
+            "-completion",
+            "-upon"
+          ]
+        },
+        {
+          "id": "N8-02",
+          "score": 0.191635,
+          "shared_terms": [
+            "+a",
+            "+confirmation",
+            "+email",
+            "+payment",
+            "+the"
+          ]
+        },
+        {
+          "id": "N2-06",
+          "score": 0.184024,
+          "shared_terms": [
+            "+email",
+            "+is",
+            "+send",
+            "+the"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0021",
+          "score": 0.256423,
+          "shared_terms": [
+            "+email",
+            "+send",
+            "+status",
+            "+the",
+            "-notify"
+          ]
+        },
+        {
+          "id": "R0035",
+          "score": 0.160387,
+          "shared_terms": [
+            "+confirmation",
+            "+email",
+            "+send",
+            "+the"
+          ]
+        },
+        {
+          "id": "R0032",
+          "score": 0.140375,
+          "shared_terms": [
+            "+of",
+            "+payment",
+            "+the"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.094326,
+          "shared_terms": [
+            "+invoice",
+            "+payment",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0005",
+          "score": 0.077662,
+          "shared_terms": [
+            "+as",
+            "+invoice",
+            "+payment"
+          ]
+        }
+      ]
+    },
+    "R0028": {
+      "history": [
+        {
+          "id": "N3-02",
+          "score": 0.359081,
+          "shared_terms": [
+            "+currently",
+            "+inactive",
+            "-active",
+            "-and"
+          ]
+        },
+        {
+          "id": "O2-01",
+          "score": 0.270623,
+          "shared_terms": [
+            "+processed",
+            "+this",
+            "-active",
+            "-and"
+          ]
+        },
+        {
+          "id": "O2-08",
+          "score": 0.235859,
+          "shared_terms": [
+            "+be",
+            "+invoice",
+            "+should",
+            "+this"
+          ]
+        },
+        {
+          "id": "O6-09",
+          "score": 0.22547,
+          "shared_terms": [
+            "+but",
+            "+inactive"
+          ]
+        },
+        {
+          "id": "O5-03",
+          "score": 0.213536,
+          "shared_terms": [
+            "+inactive",
+            "-active",
+            "-and"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0016",
+          "score": 0.132796,
+          "shared_terms": [
+            "+be",
+            "+processed",
+            "+should"
+          ]
+        },
+        {
+          "id": "R0018",
+          "score": 0.117683,
+          "shared_terms": [
+            "+be",
+            "+invoice",
+            "+processed",
+            "+this"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.106606,
+          "shared_terms": [
+            "+be",
+            "+invoice",
+            "+this"
+          ]
+        },
+        {
+          "id": "R0008",
+          "score": 0.102142,
+          "shared_terms": [
+            "-approved"
+          ]
+        },
+        {
+          "id": "R0024",
+          "score": 0.091577,
+          "shared_terms": [
+            "+be",
+            "+should"
+          ]
+        }
+      ]
+    },
+    "R0029": {
+      "history": [
+        {
+          "id": "N6-01",
+          "score": 0.149357,
+          "shared_terms": [
+            "+expedited"
+          ]
+        },
+        {
+          "id": "N2-04",
+          "score": 0.135814,
+          "shared_terms": [
+            "+expedited"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0018",
+          "score": 0.107586,
+          "shared_terms": [
+            "+note"
+          ]
+        },
+        {
+          "id": "R0006",
+          "score": 0.095757,
+          "shared_terms": [
+            "+note"
+          ]
+        }
+      ]
+    },
+    "R0030": {
+      "history": [
+        {
+          "id": "O5-01",
+          "score": 0.237709,
+          "shared_terms": [
+            "+high"
+          ]
+        },
+        {
+          "id": "O6-10",
+          "score": 0.201705,
+          "shared_terms": [
+            "+high"
+          ]
+        }
+      ],
+      "new_scenarios": []
+    },
+    "R0031": {
+      "history": [
+        {
+          "id": "N8-06",
+          "score": 0.226741,
+          "shared_terms": [
+            "+and",
+            "+both",
+            "+manager",
+            "+the"
+          ]
+        },
+        {
+          "id": "N9-02",
+          "score": 0.173794,
+          "shared_terms": [
+            "+notification",
+            "+the",
+            "-please"
+          ]
+        },
+        {
+          "id": "O5-10",
+          "score": 0.162611,
+          "shared_terms": [
+            "+request",
+            "+team",
+            "+the"
+          ]
+        },
+        {
+          "id": "N2-09",
+          "score": 0.157614,
+          "shared_terms": [
+            "+manager",
+            "+project",
+            "+the"
+          ]
+        },
+        {
+          "id": "O2-04",
+          "score": 0.151918,
+          "shared_terms": [
+            "-main"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0013",
+          "score": 0.226455,
+          "shared_terms": [
+            "+and",
+            "+both"
+          ]
+        },
+        {
+          "id": "R0046",
+          "score": 0.145565,
+          "shared_terms": [
+            "+team",
+            "-please",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0015",
+          "score": 0.121153,
+          "shared_terms": [
+            "+notification",
+            "+the",
+            "-please"
+          ]
+        },
+        {
+          "id": "R0021",
+          "score": 0.072589,
+          "shared_terms": [
+            "+the",
+            "-please"
+          ]
+        },
+        {
+          "id": "R0018",
+          "score": 0.072511,
+          "shared_terms": [
+            "+and",
+            "-standard"
+          ]
+        }
+      ]
+    },
+    "R0032": {
+      "history": [
+        {
+          "id": "O3-03",
+          "score": 0.204097,
+          "shared_terms": [
+            "+reference",
+            "+the",
+            "-reference"
+          ]
+        },
+        {
+          "id": "N8-03",
+          "score": 0.157522,
+          "shared_terms": [
+            "+instead",
+            "+of",
+            "+the"
+          ]
+        },
+        {
+          "id": "O3-09",
+          "score": 0.14917,
+          "shared_terms": [
+            "+set",
+            "-payment",
+            "-standard"
+          ]
+        },
+        {
+          "id": "N5-01",
+          "score": 0.138311,
+          "shared_terms": [
+            "+of",
+            "+payment",
+            "-payment",
+            "-standard"
+          ]
+        },
+        {
+          "id": "O5-09",
+          "score": 0.127891,
+          "shared_terms": [
+            "+to",
+            "-payment",
+            "-standard"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0026",
+          "score": 0.209808,
+          "shared_terms": [
+            "+ref",
+            "+reference",
+            "-reference"
+          ]
+        },
+        {
+          "id": "R0039",
+          "score": 0.194351,
+          "shared_terms": [
+            "+set",
+            "-as",
+            "-payment",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0017",
+          "score": 0.170748,
+          "shared_terms": [
+            "-payment",
+            "-reference"
+          ]
+        },
+        {
+          "id": "R0027",
+          "score": 0.140375,
+          "shared_terms": [
+            "+of",
+            "+payment",
+            "+the"
+          ]
+        },
+        {
+          "id": "R0003",
+          "score": 0.113217,
+          "shared_terms": [
+            "+to",
+            "-use"
+          ]
+        }
+      ]
+    },
+    "R0033": {
+      "history": [
+        {
+          "id": "N10-01",
+          "score": 0.143188,
+          "shared_terms": [
+            "+records",
+            "+rental"
+          ]
+        },
+        {
+          "id": "N4-06",
+          "score": 0.099671,
+          "shared_terms": [
+            "+rental",
+            "+update"
+          ]
+        },
+        {
+          "id": "O3-05",
+          "score": 0.09845,
+          "shared_terms": [
+            "+is",
+            "-matches"
+          ]
+        },
+        {
+          "id": "O6-04",
+          "score": 0.080258,
+          "shared_terms": [
+            "-matches"
+          ]
+        },
+        {
+          "id": "N4-01",
+          "score": 0.078173,
+          "shared_terms": [
+            "+all",
+            "+rental"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0004",
+          "score": 0.106101,
+          "shared_terms": [
+            "+accordingly",
+            "+all"
+          ]
+        },
+        {
+          "id": "R0043",
+          "score": 0.067057,
+          "shared_terms": [
+            "+all",
+            "+is"
+          ]
+        },
+        {
+          "id": "R0021",
+          "score": 0.058145,
+          "shared_terms": [
+            "+update"
+          ]
+        },
+        {
+          "id": "R0015",
+          "score": 0.042903,
+          "shared_terms": [
+            "+rental"
+          ]
+        },
+        {
+          "id": "R0035",
+          "score": 0.042374,
+          "shared_terms": [
+            "+rental"
+          ]
+        }
+      ]
+    },
+    "R0034": {
+      "history": [
+        {
+          "id": "N8-05",
+          "score": 0.243574,
+          "shared_terms": [
+            "+do",
+            "+not",
+            "+until",
+            "-upon"
+          ]
+        },
+        {
+          "id": "N2-09",
+          "score": 0.149182,
+          "shared_terms": [
+            "+is",
+            "+project",
+            "+until"
+          ]
+        },
+        {
+          "id": "N9-02",
+          "score": 0.146292,
+          "shared_terms": [
+            "-approval",
+            "-invoice",
+            "-upon"
+          ]
+        },
+        {
+          "id": "N9-03",
+          "score": 0.111249,
+          "shared_terms": [
+            "-approval",
+            "-upon"
+          ]
+        },
+        {
+          "id": "N8-07",
+          "score": 0.106586,
+          "shared_terms": [
+            "+do",
+            "+not"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0022",
+          "score": 0.300308,
+          "shared_terms": [
+            "+do",
+            "+not",
+            "+until",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.178711,
+          "shared_terms": [
+            "+not",
+            "+process",
+            "-approval",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0009",
+          "score": 0.153568,
+          "shared_terms": [
+            "+process",
+            "-approval",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0021",
+          "score": 0.137214,
+          "shared_terms": [
+            "+do",
+            "+not",
+            "+until"
+          ]
+        },
+        {
+          "id": "R0003",
+          "score": 0.112624,
+          "shared_terms": [
+            "+is",
+            "+project",
+            "-approval"
+          ]
+        }
+      ]
+    },
+    "R0035": {
+      "history": [
+        {
+          "id": "O4-10",
+          "score": 0.176211,
+          "shared_terms": [
+            "+com",
+            "+example",
+            "+send"
+          ]
+        },
+        {
+          "id": "N2-06",
+          "score": 0.114938,
+          "shared_terms": [
+            "+email",
+            "+send",
+            "+the"
+          ]
+        },
+        {
+          "id": "N8-02",
+          "score": 0.11018,
+          "shared_terms": [
+            "+confirmation",
+            "+email",
+            "+the"
+          ]
+        },
+        {
+          "id": "N6-03",
+          "score": 0.102214,
+          "shared_terms": [
+            "+email",
+            "+send"
+          ]
+        },
+        {
+          "id": "N4-06",
+          "score": 0.098134,
+          "shared_terms": [
+            "+rental",
+            "+send",
+            "+the"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0027",
+          "score": 0.160387,
+          "shared_terms": [
+            "+confirmation",
+            "+email",
+            "+send",
+            "+the"
+          ]
+        },
+        {
+          "id": "R0012",
+          "score": 0.140474,
+          "shared_terms": [
+            "+the",
+            "-been",
+            "-confirm"
+          ]
+        },
+        {
+          "id": "R0021",
+          "score": 0.093603,
+          "shared_terms": [
+            "+email",
+            "+send",
+            "+the"
+          ]
+        },
+        {
+          "id": "R0010",
+          "score": 0.07437,
+          "shared_terms": [
+            "+the",
+            "-been"
+          ]
+        },
+        {
+          "id": "R0015",
+          "score": 0.059891,
+          "shared_terms": [
+            "+rental",
+            "+the"
+          ]
+        }
+      ]
+    },
+    "R0036": {
+      "history": [
+        {
+          "id": "O6-01",
+          "score": 0.139473,
+          "shared_terms": [
+            "+db",
+            "+not"
+          ]
+        },
+        {
+          "id": "O6-09",
+          "score": 0.107318,
+          "shared_terms": [
+            "+db"
+          ]
+        },
+        {
+          "id": "O5-02",
+          "score": 0.103788,
+          "shared_terms": [
+            "+db",
+            "+in"
+          ]
+        },
+        {
+          "id": "N6-04",
+          "score": 0.093882,
+          "shared_terms": [
+            "+number"
+          ]
+        },
+        {
+          "id": "O3-05",
+          "score": 0.078771,
+          "shared_terms": [
+            "+db"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0019",
+          "score": 0.123017,
+          "shared_terms": [
+            "+number"
+          ]
+        },
+        {
+          "id": "R0026",
+          "score": 0.092498,
+          "shared_terms": [
+            "+xyz"
+          ]
+        },
+        {
+          "id": "R0038",
+          "score": 0.089701,
+          "shared_terms": [
+            "+in",
+            "+not"
+          ]
+        },
+        {
+          "id": "R0022",
+          "score": 0.069561,
+          "shared_terms": [
+            "+not"
+          ]
+        },
+        {
+          "id": "R0044",
+          "score": 0.059889,
+          "shared_terms": [
+            "+equipment"
+          ]
+        }
+      ]
+    },
+    "R0037": {
+      "history": [
+        {
+          "id": "O5-08",
+          "score": 0.150453,
+          "shared_terms": [
+            "+description",
+            "+in"
+          ]
+        },
+        {
+          "id": "O5-02",
+          "score": 0.118143,
+          "shared_terms": [
+            "+in",
+            "+no"
+          ]
+        },
+        {
+          "id": "N9-02",
+          "score": 0.112629,
+          "shared_terms": [
+            "+in",
+            "+the"
+          ]
+        },
+        {
+          "id": "O3-04",
+          "score": 0.097685,
+          "shared_terms": [
+            "-description"
+          ]
+        },
+        {
+          "id": "O6-05",
+          "score": 0.095631,
+          "shared_terms": [
+            "-description"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0038",
+          "score": 0.165292,
+          "shared_terms": [
+            "+description",
+            "+in",
+            "+the"
+          ]
+        },
+        {
+          "id": "R0001",
+          "score": 0.140936,
+          "shared_terms": [
+            "+description"
+          ]
+        },
+        {
+          "id": "R0007",
+          "score": 0.109117,
+          "shared_terms": [
+            "+description"
+          ]
+        },
+        {
+          "id": "R0042",
+          "score": 0.095304,
+          "shared_terms": [
+            "+description"
+          ]
+        },
+        {
+          "id": "R0014",
+          "score": 0.093879,
+          "shared_terms": [
+            "+description"
+          ]
+        }
+      ]
+    },
+    "R0038": {
+      "history": [
+        {
+          "id": "N8-07",
+          "score": 0.282118,
+          "shared_terms": [
+            "+any",
+            "+mention",
+            "+not",
+            "+the"
+          ]
+        },
+        {
+          "id": "N8-04",
+          "score": 0.253059,
+          "shared_terms": [
+            "+any",
+            "+mention",
+            "+not",
+            "+the"
+          ]
+        },
+        {
+          "id": "O6-04",
+          "score": 0.185219,
+          "shared_terms": [
+            "+does",
+            "+not"
+          ]
+        },
+        {
+          "id": "O3-04",
+          "score": 0.152974,
+          "shared_terms": [
+            "-from",
+            "-invoice"
+          ]
+        },
+        {
+          "id": "O6-01",
+          "score": 0.152525,
+          "shared_terms": [
+            "+does",
+            "+not"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0047",
+          "score": 0.195467,
+          "shared_terms": [
+            "-days",
+            "-from",
+            "-invoice"
+          ]
+        },
+        {
+          "id": "R0015",
+          "score": 0.182251,
+          "shared_terms": [
+            "+any",
+            "+mention",
+            "+not",
+            "+the"
+          ]
+        },
+        {
+          "id": "R0037",
+          "score": 0.165292,
+          "shared_terms": [
+            "+description",
+            "+in",
+            "+the"
+          ]
+        },
+        {
+          "id": "R0041",
+          "score": 0.115294,
+          "shared_terms": [
+            "+any",
+            "-invoice"
+          ]
+        },
+        {
+          "id": "R0001",
+          "score": 0.114421,
+          "shared_terms": [
+            "+description"
+          ]
+        }
+      ]
+    },
+    "R0039": {
+      "history": [
+        {
+          "id": "N4-02",
+          "score": 0.358284,
+          "shared_terms": [
+            "+due",
+            "+for",
+            "+invoice",
+            "+is",
+            "+no",
+            "+this",
+            "-as",
+            "-payment",
+            "-terms"
+          ]
+        },
+        {
+          "id": "N9-01",
+          "score": 0.208473,
+          "shared_terms": [
+            "+is",
+            "-apply",
+            "-standard",
+            "-terms"
+          ]
+        },
+        {
+          "id": "O3-05",
+          "score": 0.199345,
+          "shared_terms": [
+            "+date",
+            "+due",
+            "+is",
+            "-as"
+          ]
+        },
+        {
+          "id": "O3-09",
+          "score": 0.188326,
+          "shared_terms": [
+            "+please",
+            "+set",
+            "-payment",
+            "-standard"
+          ]
+        },
+        {
+          "id": "N5-01",
+          "score": 0.186976,
+          "shared_terms": [
+            "+date",
+            "+no",
+            "-payment",
+            "-standard"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0002",
+          "score": 0.222543,
+          "shared_terms": [
+            "-payment",
+            "-terms"
+          ]
+        },
+        {
+          "id": "R0041",
+          "score": 0.219497,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+this",
+            "+when",
+            "-as"
+          ]
+        },
+        {
+          "id": "R0032",
+          "score": 0.194351,
+          "shared_terms": [
+            "+set",
+            "-as",
+            "-payment",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.192765,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+please",
+            "+process",
+            "+this",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0019",
+          "score": 0.147372,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+process",
+            "+this"
+          ]
+        }
+      ]
+    },
+    "R0040": {
+      "history": [
+        {
+          "id": "O5-04",
+          "score": 0.256643,
+          "shared_terms": [
+            "+operations",
+            "-only"
+          ]
+        },
+        {
+          "id": "N8-06",
+          "score": 0.132234,
+          "shared_terms": [
+            "+and",
+            "-only"
+          ]
+        },
+        {
+          "id": "O5-10",
+          "score": 0.106772,
+          "shared_terms": [
+            "+cc"
+          ]
+        },
+        {
+          "id": "O4-09",
+          "score": 0.105547,
+          "shared_terms": [
+            "+operations"
+          ]
+        },
+        {
+          "id": "O2-10",
+          "score": 0.103196,
+          "shared_terms": [
+            "+cc"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0013",
+          "score": 0.098358,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "R0018",
+          "score": 0.075806,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "R0031",
+          "score": 0.042748,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "R0043",
+          "score": 0.04147,
+          "shared_terms": [
+            "+and"
+          ]
+        },
+        {
+          "id": "R0024",
+          "score": 0.040263,
+          "shared_terms": [
+            "+and"
+          ]
+        }
+      ]
+    },
+    "R0041": {
+      "history": [
+        {
+          "id": "O4-08",
+          "score": 0.268668,
+          "shared_terms": [
+            "+for",
+            "+this",
+            "-invoice",
+            "-number"
+          ]
+        },
+        {
+          "id": "N8-07",
+          "score": 0.200414,
+          "shared_terms": [
+            "+any",
+            "+invoice",
+            "-include"
+          ]
+        },
+        {
+          "id": "N8-04",
+          "score": 0.172909,
+          "shared_terms": [
+            "+any",
+            "-include"
+          ]
+        },
+        {
+          "id": "N4-02",
+          "score": 0.160006,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+this",
+            "-as",
+            "-invoice"
+          ]
+        },
+        {
+          "id": "N2-03",
+          "score": 0.124249,
+          "shared_terms": [
+            "+any",
+            "+invoice",
+            "+this"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0026",
+          "score": 0.226726,
+          "shared_terms": [
+            "+for",
+            "-invoice",
+            "-number",
+            "-the"
+          ]
+        },
+        {
+          "id": "R0039",
+          "score": 0.219497,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+this",
+            "+when",
+            "-as"
+          ]
+        },
+        {
+          "id": "R0015",
+          "score": 0.124527,
+          "shared_terms": [
+            "+any",
+            "-include"
+          ]
+        },
+        {
+          "id": "R0038",
+          "score": 0.115294,
+          "shared_terms": [
+            "+any",
+            "-invoice"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.100204,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+this"
+          ]
+        }
+      ]
+    },
+    "R0042": {
+      "history": [
+        {
+          "id": "N6-07",
+          "score": 0.234468,
+          "shared_terms": [
+            "+to",
+            "-mention",
+            "-no",
+            "-of",
+            "-or"
+          ]
+        },
+        {
+          "id": "O6-05",
+          "score": 0.197239,
+          "shared_terms": [
+            "+includes",
+            "+to",
+            "-mention",
+            "-of"
+          ]
+        },
+        {
+          "id": "O6-03",
+          "score": 0.195642,
+          "shared_terms": [
+            "+please",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "N2-04",
+          "score": 0.173512,
+          "shared_terms": [
+            "-mention",
+            "-no",
+            "-of",
+            "-or"
+          ]
+        },
+        {
+          "id": "N8-01",
+          "score": 0.165541,
+          "shared_terms": [
+            "+please",
+            "+subject",
+            "+to",
+            "-no"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0007",
+          "score": 0.324239,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0001",
+          "score": 0.279105,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0014",
+          "score": 0.221782,
+          "shared_terms": [
+            "+description",
+            "+includes",
+            "+please",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0011",
+          "score": 0.161435,
+          "shared_terms": [
+            "+includes",
+            "-mention",
+            "-no",
+            "-of"
+          ]
+        },
+        {
+          "id": "R0010",
+          "score": 0.130677,
+          "shared_terms": [
+            "+includes",
+            "-no",
+            "-or"
+          ]
+        }
+      ]
+    },
+    "R0043": {
+      "history": [
+        {
+          "id": "O3-06",
+          "score": 0.154741,
+          "shared_terms": [
+            "+is",
+            "+standing",
+            "-no"
+          ]
+        },
+        {
+          "id": "O4-10",
+          "score": 0.154054,
+          "shared_terms": [
+            "+compliance",
+            "+vendor"
+          ]
+        },
+        {
+          "id": "N3-01",
+          "score": 0.140915,
+          "shared_terms": [
+            "+current",
+            "+is"
+          ]
+        },
+        {
+          "id": "N5-01",
+          "score": 0.137053,
+          "shared_terms": [
+            "-contract",
+            "-per"
+          ]
+        },
+        {
+          "id": "O6-09",
+          "score": 0.136831,
+          "shared_terms": [
+            "+active",
+            "-no"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0020",
+          "score": 0.082565,
+          "shared_terms": [
+            "+all",
+            "+compliance"
+          ]
+        },
+        {
+          "id": "R0024",
+          "score": 0.074359,
+          "shared_terms": [
+            "+and",
+            "+is",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0018",
+          "score": 0.071347,
+          "shared_terms": [
+            "+and",
+            "+vendor"
+          ]
+        },
+        {
+          "id": "R0006",
+          "score": 0.069633,
+          "shared_terms": [
+            "-equipment",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0033",
+          "score": 0.067057,
+          "shared_terms": [
+            "+all",
+            "+is"
+          ]
+        }
+      ]
+    },
+    "R0044": {
+      "history": [
+        {
+          "id": "N2-10",
+          "score": 0.178164,
+          "shared_terms": [
+            "+fee",
+            "+is",
+            "-fees",
+            "-no"
+          ]
+        },
+        {
+          "id": "O3-01",
+          "score": 0.172167,
+          "shared_terms": [
+            "+fee",
+            "+is",
+            "-fees",
+            "-no"
+          ]
+        },
+        {
+          "id": "N2-06",
+          "score": 0.153072,
+          "shared_terms": [
+            "+an",
+            "+is",
+            "+to",
+            "-no"
+          ]
+        },
+        {
+          "id": "N6-03",
+          "score": 0.142215,
+          "shared_terms": [
+            "+an",
+            "+to",
+            "-no"
+          ]
+        },
+        {
+          "id": "N9-01",
+          "score": 0.121555,
+          "shared_terms": [
+            "+equipment",
+            "+is",
+            "+to"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0020",
+          "score": 0.110304,
+          "shared_terms": [
+            "+additional",
+            "+due",
+            "+to"
+          ]
+        },
+        {
+          "id": "R0008",
+          "score": 0.090849,
+          "shared_terms": [
+            "+is",
+            "+required"
+          ]
+        },
+        {
+          "id": "R0024",
+          "score": 0.080175,
+          "shared_terms": [
+            "+is",
+            "+required",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0011",
+          "score": 0.072528,
+          "shared_terms": [
+            "+required",
+            "-no"
+          ]
+        },
+        {
+          "id": "R0010",
+          "score": 0.069373,
+          "shared_terms": [
+            "-fees",
+            "-no"
+          ]
+        }
+      ]
+    },
+    "R0045": {
+      "history": [
+        {
+          "id": "O6-06",
+          "score": 0.266414,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+process",
+            "+this",
+            "-processing"
+          ]
+        },
+        {
+          "id": "N8-05",
+          "score": 0.248123,
+          "shared_terms": [
+            "+invoice",
+            "+not",
+            "-processing",
+            "-standard",
+            "-upon"
+          ]
+        },
+        {
+          "id": "N5-02",
+          "score": 0.23836,
+          "shared_terms": [
+            "+be",
+            "+invoice",
+            "+payment",
+            "+please",
+            "+this",
+            "+will",
+            "-processing"
+          ]
+        },
+        {
+          "id": "O2-08",
+          "score": 0.205315,
+          "shared_terms": [
+            "+be",
+            "+for",
+            "+invoice",
+            "+this"
+          ]
+        },
+        {
+          "id": "N8-08",
+          "score": 0.202638,
+          "shared_terms": [
+            "+be",
+            "+invoice",
+            "+this",
+            "+will",
+            "-upon"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0009",
+          "score": 0.201712,
+          "shared_terms": [
+            "+please",
+            "+process",
+            "-approval",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0039",
+          "score": 0.192765,
+          "shared_terms": [
+            "+for",
+            "+invoice",
+            "+please",
+            "+process",
+            "+this",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0034",
+          "score": 0.178711,
+          "shared_terms": [
+            "+not",
+            "+process",
+            "-approval",
+            "-upon"
+          ]
+        },
+        {
+          "id": "R0019",
+          "score": 0.177074,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+process",
+            "+this"
+          ]
+        },
+        {
+          "id": "R0018",
+          "score": 0.167288,
+          "shared_terms": [
+            "+be",
+            "+invoice",
+            "+please",
+            "+this",
+            "-processing",
+            "-standard"
+          ]
+        }
+      ]
+    },
+    "R0046": {
+      "history": [
+        {
+          "id": "N2-09",
+          "score": 0.134633,
+          "shared_terms": [
+            "+confirmation",
+            "+from"
+          ]
+        },
+        {
+          "id": "N3-03",
+          "score": 0.131525,
+          "shared_terms": [
+            "+our",
+            "-standard"
+          ]
+        },
+        {
+          "id": "N3-01",
+          "score": 0.116159,
+          "shared_terms": [
+            "+our",
+            "-standard"
+          ]
+        },
+        {
+          "id": "O2-06",
+          "score": 0.111048,
+          "shared_terms": [
+            "-as",
+            "-per"
+          ]
+        },
+        {
+          "id": "N8-05",
+          "score": 0.100344,
+          "shared_terms": [
+            "+after",
+            "-standard"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0031",
+          "score": 0.145565,
+          "shared_terms": [
+            "+team",
+            "-please",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0015",
+          "score": 0.093491,
+          "shared_terms": [
+            "+only",
+            "-please"
+          ]
+        },
+        {
+          "id": "R0022",
+          "score": 0.085924,
+          "shared_terms": [
+            "+after"
+          ]
+        },
+        {
+          "id": "R0039",
+          "score": 0.069917,
+          "shared_terms": [
+            "-as",
+            "-standard"
+          ]
+        },
+        {
+          "id": "R0032",
+          "score": 0.064193,
+          "shared_terms": [
+            "-as",
+            "-standard"
+          ]
+        }
+      ]
+    },
+    "R0047": {
+      "history": [
+        {
+          "id": "N7-01",
+          "score": 0.181163,
+          "shared_terms": [
+            "+please",
+            "-date",
+            "-days",
+            "-invoice"
+          ]
+        },
+        {
+          "id": "O2-02",
+          "score": 0.173305,
+          "shared_terms": [
+            "+as",
+            "+invoice",
+            "+treat"
+          ]
+        },
+        {
+          "id": "N6-04",
+          "score": 0.152691,
+          "shared_terms": [
+            "+already",
+            "+please",
+            "+this",
+            "-payment"
+          ]
+        },
+        {
+          "id": "O3-04",
+          "score": 0.131098,
+          "shared_terms": [
+            "-from",
+            "-invoice"
+          ]
+        },
+        {
+          "id": "N4-02",
+          "score": 0.111339,
+          "shared_terms": [
+            "+invoice",
+            "+this",
+            "-invoice",
+            "-payment"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0038",
+          "score": 0.195467,
+          "shared_terms": [
+            "-days",
+            "-from",
+            "-invoice"
+          ]
+        },
+        {
+          "id": "R0019",
+          "score": 0.123278,
+          "shared_terms": [
+            "+as",
+            "+invoice",
+            "+please",
+            "+this"
+          ]
+        },
+        {
+          "id": "R0039",
+          "score": 0.106258,
+          "shared_terms": [
+            "+invoice",
+            "+please",
+            "+this",
+            "-payment"
+          ]
+        },
+        {
+          "id": "R0048",
+          "score": 0.105238,
+          "shared_terms": [
+            "+please",
+            "+was"
+          ]
+        },
+        {
+          "id": "R0016",
+          "score": 0.084697,
+          "shared_terms": [
+            "+as",
+            "-in"
+          ]
+        }
+      ]
+    },
+    "R0048": {
+      "history": [
+        {
+          "id": "N2-07",
+          "score": 0.214533,
+          "shared_terms": [
+            "+7",
+            "+days",
+            "+for"
+          ]
+        },
+        {
+          "id": "O4-07",
+          "score": 0.147839,
+          "shared_terms": [
+            "+payment",
+            "+please",
+            "+to",
+            "-is"
+          ]
+        },
+        {
+          "id": "O6-08",
+          "score": 0.124208,
+          "shared_terms": [
+            "+payment",
+            "-is"
+          ]
+        },
+        {
+          "id": "N7-03",
+          "score": 0.103184,
+          "shared_terms": [
+            "+days"
+          ]
+        },
+        {
+          "id": "O6-06",
+          "score": 0.092795,
+          "shared_terms": [
+            "+please",
+            "+process"
+          ]
+        }
+      ],
+      "new_scenarios": [
+        {
+          "id": "R0011",
+          "score": 0.362991,
+          "shared_terms": [
+            "+7",
+            "+days",
+            "+payment"
+          ]
+        },
+        {
+          "id": "R0018",
+          "score": 0.136329,
+          "shared_terms": [
+            "+7",
+            "+please"
+          ]
+        },
+        {
+          "id": "R0045",
+          "score": 0.124486,
+          "shared_terms": [
+            "+for",
+            "+payment",
+            "+please",
+            "+process"
+          ]
+        },
+        {
+          "id": "R0026",
+          "score": 0.106991,
+          "shared_terms": [
+            "+for",
+            "+purposes"
+          ]
+        },
+        {
+          "id": "R0047",
+          "score": 0.105238,
+          "shared_terms": [
+            "+please",
+            "+was"
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Exploratory after seeing outputs, not a preregistered primary metric.",
+    "Historical labels are subjective and non-independent; some are disputed.",
+    "Common words do not prove the same mechanism, and synonyms can be missed.",
+    "Uses 100 prior families, not all historical inputs or colleague datasets."
+  ]
+}

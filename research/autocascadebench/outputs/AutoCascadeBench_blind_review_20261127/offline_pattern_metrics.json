@@ -1,0 +1,35 @@
+{
+  "description": "Existing rule-based automatic extraction; same if both have overlapping recognized labels, different only if both have known non-overlapping labels, otherwise uncertain.",
+  "development": {
+    "n": 19,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "tn": 1,
+    "abstain_same": 4,
+    "abstain_different": 8,
+    "coverage": 0.3684210526315789,
+    "precision": 1.0,
+    "recall_including_abstentions": 0.6
+  },
+  "holdout": {
+    "n": 13,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0,
+    "abstain_same": 4,
+    "abstain_different": 9,
+    "coverage": 0.0,
+    "precision": null,
+    "recall_including_abstentions": 0.0
+  },
+  "labels_for_all_cards": 100,
+  "cards_with_any_recognized_label": 21,
+  "limitations": [
+    "Same 13-pair holdout and same Codex reference labels as before; not an independent expert assessment.",
+    "Some rules were developed using earlier samples; current labels are not a ground truth.",
+    "Abstentions count as uncovered and as not found in recall; no silent promotion to different.",
+    "Only known patterns are assessed; many relevant situations have no label."
+  ]
+}

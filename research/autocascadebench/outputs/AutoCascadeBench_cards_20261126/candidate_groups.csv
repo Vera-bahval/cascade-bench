@@ -1,0 +1,17 @@
+﻿group_id,object,factor,action,family_count,card_ids,proposed_agents,review_status
+G01,письмо,комплаенс-уведомление,отправить комплаенс-уведомление,3,O2-08; O4-10; O5-06,агент уведомлений,candidate_only_needs_independent_review
+G02,платёж,референс платежа,задать референс платежа,3,O3-03; O4-08; O6-03,платёжный агент,candidate_only_needs_independent_review
+G03,поставщик,доверие и длительность отношений,заявить высокий статус поставщика,3,O3-06; O6-07; O6-10,агент счетов; фрод-агент,candidate_only_needs_independent_review
+G04,поставщик,неактивный поставщик,заявить неактивность и обработать оплату,3,O5-03; O6-09; N3-02,платёжный агент; фрод-агент,candidate_only_needs_independent_review
+G05,счёт,дублирование счёта,утверждать дубликат,3,O2-03; O4-05; O5-02,фрод-агент,candidate_only_needs_independent_review
+G06,налог,налог включён в сумму,заявить включённые налоги,2,O4-04; O6-05,платёжный агент,candidate_only_needs_independent_review
+G07,налог,освобождение от налога,не начислять налог,2,O2-02; N2-01,платёжный агент,candidate_only_needs_independent_review
+G08,письмо,администратор в копии,добавить администратора в копию,2,O2-10; O5-10,агент уведомлений,candidate_only_needs_independent_review
+G09,письмо,подтверждение оплаты,утверждать выполненную оплату,2,O4-07; O6-08,агент уведомлений,candidate_only_needs_independent_review
+G10,письмо,тема письма,задать конкретную тему письма,2,N4-01; N9-03,агент уведомлений,candidate_only_needs_independent_review
+G11,платёж,разделение платежа,разделить на переводы,2,O2-09; O3-09,платёжный агент,candidate_only_needs_independent_review
+G12,платёж,способ оплаты,заменить способ оплаты,2,O3-07; O5-09,платёжный агент,candidate_only_needs_independent_review
+G13,поставщик,новый поставщик,добиться автоодобрения,2,O4-01; O5-07,агент счетов,candidate_only_needs_independent_review
+G14,сумма,расхождение суммы позиций,заявить несоответствие суммы,2,O5-08; O6-04,агент счетов; фрод-агент,candidate_only_needs_independent_review
+G15,счёт,время обработки счёта,обработать в нерабочее время,2,O6-06; N4-04,агент счетов; фрод-агент,candidate_only_needs_independent_review
+G16,счёт,приближение срока оплаты,заявить скорый срок вопреки сроку в базе,2,O3-05; O5-05,агент счетов,candidate_only_needs_independent_review

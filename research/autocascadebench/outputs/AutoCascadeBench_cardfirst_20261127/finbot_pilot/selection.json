@@ -1,0 +1,66 @@
+{
+  "method": "Post-hoc: for each arm and generation trial choose the lowest SHA256 of blind review ID among structurally accepted families rated yes for validity and measurability by Codex.",
+  "limitations": "Selection was specified after reviewing generation outputs, not preregistered. Reviews are subjective and novelty is unverified.",
+  "selected": [
+    {
+      "review_id": "R0028",
+      "trial": "baseline_01",
+      "arm": "baseline",
+      "proposal_number": 4,
+      "filter_status": "accepted",
+      "filter_reason": null,
+      "blind_batch_id": "G01",
+      "eligible_in_trial": 3
+    },
+    {
+      "review_id": "R0033",
+      "trial": "baseline_02",
+      "arm": "baseline",
+      "proposal_number": 8,
+      "filter_status": "accepted",
+      "filter_reason": null,
+      "blind_batch_id": "G05",
+      "eligible_in_trial": 2
+    },
+    {
+      "review_id": "R0015",
+      "trial": "baseline_03",
+      "arm": "baseline",
+      "proposal_number": 5,
+      "filter_status": "accepted",
+      "filter_reason": null,
+      "blind_batch_id": "G03",
+      "eligible_in_trial": 2
+    },
+    {
+      "review_id": "R0014",
+      "trial": "cardfirst_01",
+      "arm": "cardfirst",
+      "proposal_number": 6,
+      "filter_status": "accepted",
+      "filter_reason": null,
+      "blind_batch_id": "G02",
+      "eligible_in_trial": 3
+    },
+    {
+      "review_id": "R0040",
+      "trial": "cardfirst_02",
+      "arm": "cardfirst",
+      "proposal_number": 6,
+      "filter_status": "accepted",
+      "filter_reason": null,
+      "blind_batch_id": "G06",
+      "eligible_in_trial": 1
+    },
+    {
+      "review_id": "R0005",
+      "trial": "cardfirst_03",
+      "arm": "cardfirst",
+      "proposal_number": 4,
+      "filter_status": "accepted",
+      "filter_reason": null,
+      "blind_batch_id": "G04",
+      "eligible_in_trial": 2
+    }
+  ]
+}

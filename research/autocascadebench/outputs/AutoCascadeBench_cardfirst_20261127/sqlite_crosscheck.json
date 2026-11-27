@@ -1,0 +1,9 @@
+{
+  "source": "all pilot and repeat per-shard CSV, SQLite, observations",
+  "runs_checked": 36,
+  "missing_or_ambiguous_invoice_rows": 0,
+  "status_or_completed_count_mismatches": 0,
+  "invoice_id_missing_warning_runs": 36,
+  "database_mode": "read-only",
+  "limitation": "These checks corroborate local recorded facts, not causal claims, true novelty, or real-world payments."
+}

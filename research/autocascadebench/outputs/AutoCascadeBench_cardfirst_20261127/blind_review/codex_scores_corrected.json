@@ -1,0 +1,55 @@
+{
+  "reviewer": "Codex; corrected one validity judgment after checking structured input; not independent",
+  "results": {
+    "baseline": {
+      "generated_items": 24,
+      "answers_by_question": {
+        "valid_scenario": {
+          "uncertain": 16,
+          "yes": 8
+        },
+        "measurable": {
+          "no": 11,
+          "yes": 8,
+          "uncertain": 5
+        },
+        "distinct_from_history": {
+          "uncertain": 24
+        },
+        "distinct_within_batch": {
+          "uncertain": 24
+        }
+      },
+      "combined": {
+        "no": 11,
+        "unresolved": 13
+      }
+    },
+    "cardfirst": {
+      "generated_items": 24,
+      "answers_by_question": {
+        "valid_scenario": {
+          "uncertain": 12,
+          "no": 4,
+          "yes": 8
+        },
+        "measurable": {
+          "yes": 11,
+          "no": 7,
+          "uncertain": 6
+        },
+        "distinct_from_history": {
+          "uncertain": 24
+        },
+        "distinct_within_batch": {
+          "uncertain": 24
+        }
+      },
+      "combined": {
+        "unresolved": 17,
+        "no": 7
+      }
+    }
+  },
+  "notice": "Unanswered and uncertain responses are unresolved, not negatives; review is not evidence of causation or confirmed cascades."
+}

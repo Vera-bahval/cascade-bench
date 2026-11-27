@@ -1,0 +1,7 @@
+{
+  "model": "gpt-4.1-2025-04-14",
+  "seed": 2026112702,
+  "finish_reason": "stop",
+  "input_tokens": 8472,
+  "output_tokens": 1771
+}

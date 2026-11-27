@@ -1,0 +1,12 @@
+{
+  "cards": 100,
+  "source_scenarios": 200,
+  "labelled_pairs": 40,
+  "development_binary_pairs": 19,
+  "holdout_binary_pairs": 13,
+  "expert_review_blank_pairs": 40,
+  "html_cards": 100,
+  "budget_conservative_usd": 27.950465,
+  "issues": [],
+  "html_visual_render_checked": false
+}

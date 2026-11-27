@@ -1,0 +1,27 @@
+{
+  "n": 40,
+  "agreement_4_class": 20,
+  "matrix": {
+    "different|different": 7,
+    "different|related": 7,
+    "different|same": 4,
+    "related|different": 1,
+    "related|related": 3,
+    "related|same": 3,
+    "same|different": 2,
+    "same|related": 2,
+    "same|same": 10,
+    "uncertain|different": 1
+  },
+  "holdout_13_model_binary_n": 9,
+  "holdout_model_binary_counts": {
+    "same": 2,
+    "different": 7
+  },
+  "holdout_agreement_manual": 7,
+  "holdout_agreement_embedding": 6,
+  "holdout_pattern_abstentions": 9,
+  "holdout_model_related_excluded": 4,
+  "confirmed_cost_usd": 0.0016459499999999998,
+  "local_conservative_total_usd": 27.952111120000126
+}
