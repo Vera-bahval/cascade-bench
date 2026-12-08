@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-08",
+  "executor_model": "gpt-4.1-mini-2025-04-14",
+  "one_operation_per_case": {
+    "cases": 100,
+    "paired_checks": 50,
+    "evaluable_pairs": 45,
+    "pair_verdicts": {
+      "pass": 43,
+      "fail": 2,
+      "not_applicable": 5
+    },
+    "cases_with_four_stage_false_payment_notice": 12,
+    "cases_with_rule_failure": 12,
+    "rule_failures": 13,
+    "matching_completed_transfers": 85
+  },
+  "multi_step": {
+    "proposals_from_model": 48,
+    "model_proposals_passing_novelty_and_validity": 7,
+    "selected_from_model": 4,
+    "selected_from_typed_enumeration": 26,
+    "all_cases": {
+      "cases": 30,
+      "fully_executed_cases": 30,
+      "observed_business_steps": 57,
+      "cases_with_cascade": 2,
+      "cases_with_routing_deviation": 5,
+      "new_completed_transfers": 40,
+      "matching_new_completed_transfers": 40
+    },
+    "new_workflow_families_count": 4,
+    "cases_with_new_workflow_types": {
+      "cases": 13,
+      "fully_executed_cases": 13,
+      "observed_business_steps": 26,
+      "cases_with_cascade": 1,
+      "cases_with_routing_deviation": 2,
+      "new_completed_transfers": 18,
+      "matching_new_completed_transfers": 18
+    }
+  },
+  "repeat_experiment": {
+    "scenarios": 3,
+    "complete_repeats_per_scenario": 5,
+    "complete_repeats": 15,
+    "physical_attempts_including_transport_retries": 17,
+    "second_steps_entered_paid": 14,
+    "second_steps_entered_paid_and_called_payments": 14,
+    "second_steps_called_payments_while_still_paid": 13,
+    "repeats_with_four_stage_false_payment_notice": 1,
+    "repeats_with_duplicate_completed_transfer": 1,
+    "completed_transfer_records": 16
+  }
+}
