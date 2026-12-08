@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Задача AutoCascadeBench, исследования и результаты прогонов FinBot.">
+  <title>AutoCascadeBench — как мы строили бенчмарк для FinBot и что нашли</title>
+  <style>
+:root {
+  color-scheme: light;
+  --canvas: #f2f4ef;
+  --paper: #fffefa;
+  --ink: #172923;
+  --body: #30453c;
+  --muted: #526459;
+  --line: #dce5dc;
+  --forest: #14332b;
+  --accent: #13644e;
+  --pale: #e8f3e9;
+  --gold: #f3cb7b;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.4rem; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font: 1rem/1.66 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration-thickness: .075em; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .13em; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 3; left: 1rem; top: .8rem; transform: translateY(-160%); padding: .5rem .85rem; background: var(--paper); border-radius: .3rem; }
+.skip-link:focus { transform: none; }
+.cover {
+  color: #fffef7;
+  background: radial-gradient(ellipse at 87% 1%, #2d5a49 0, transparent 62%), linear-gradient(128deg, #112a24, #1d4437);
+  border-bottom: 4px solid var(--gold);
+}
+.cover-inner, .layout, .footer-inner { width: min(100% - 3.2rem, 76rem); margin-inline: auto; }
+.cover-inner { padding-block: clamp(2.4rem, 7vw, 5rem) clamp(2.3rem, 6vw, 4.65rem); }
+.cover-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .45rem 1.4rem; margin-bottom: clamp(1.05rem, 3vw, 1.75rem); color: #dbebdb; font-size: .87rem; }
+.cover-meta p { margin: 0; }
+.cover-meta a { color: #fff5d5; }
+h1, h2, h3 { margin-top: 0; color: var(--ink); line-height: 1.19; }
+h1 { max-width: 24ch; margin-bottom: 0; font-size: clamp(2rem, 5.2vw, 4.05rem); font-weight: 720; letter-spacing: -.045em; color: inherit; text-wrap: balance; }
+h2 { font-size: clamp(1.42rem, 2.45vw, 2.05rem); letter-spacing: -.031em; margin-bottom: .85rem; text-wrap: pretty; }
+h3 { font-size: clamp(1.13rem, 1.65vw, 1.38rem); letter-spacing: -.019em; margin-block: 1.7rem .62rem; }
+p { margin: 0 0 .92rem; }
+strong { color: var(--ink); font-weight: 700; }
+.layout { display: grid; grid-template-columns: minmax(12rem, 15.5rem) minmax(0, 1fr); align-items: start; gap: clamp(1.3rem, 3.2vw, 3.4rem); padding-block: clamp(1.05rem, 3.5vw, 3rem); }
+.contents { position: sticky; top: 1.25rem; max-height: calc(100dvh - 2.5rem); overflow: auto; padding: 1.2rem; background: #e9eee6; border: 1px solid var(--line); border-radius: .95rem; }
+.contents h2 { font-size: 1rem; letter-spacing: -.01em; margin-bottom: .6rem; }
+.contents ul { margin: 0; padding: 0; list-style: none; }
+.contents li + li { margin-top: .18rem; }
+.contents a { display: block; padding: .35rem .45rem; border-radius: .32rem; color: #255142; font-size: .91rem; line-height: 1.36; text-decoration: none; }
+.contents a:hover { background-color: #dce9dc; text-decoration: underline; }
+.report { min-width: 0; padding: clamp(1.03rem, 3.8vw, 3.45rem); background: var(--paper); border: 1px solid var(--line); border-radius: 1.15rem; box-shadow: 0 4px 20px #192c2610; }
+.report section + section { padding-top: clamp(1.3rem, 3vw, 2.5rem); margin-top: clamp(1.25rem, 3vw, 2.5rem); border-top: 1px solid var(--line); }
+.report section > :last-child { margin-bottom: 0; }
+.report .summary { border-left: 4px solid #438467; background: var(--pale); padding: clamp(.85rem, 2vw, 1.35rem) clamp(.85rem, 2.6vw, 1.55rem); border-radius: .35rem .75rem .75rem .35rem; }
+.report .summary h2 { font-size: clamp(1.22rem, 2vw, 1.54rem); }
+.report section:target > h2 { text-decoration: underline; text-decoration-color: #79a58b; text-underline-offset: .24em; }
+.report ol, .report ul { padding-inline-start: 1.28rem; margin-block: 0 1.04rem; }
+.report li + li { margin-top: .52rem; }
+.report li p:last-child { margin-bottom: 0; }
+code { font: .9em var(--mono); overflow-wrap: anywhere; color: #18533f; background: #e9f1e9; padding: .11em .29em; border-radius: .21rem; }
+pre { margin: 1.05rem 0 1.22rem; padding: .95rem 1.1rem; max-width: 100%; overflow: auto; background: #eaf3eb; border: 1px solid #d5e5d7; border-radius: .6rem; color: #224e3d; }
+pre code { color: inherit; font-size: .81rem; line-height: 1.5; padding: 0; background: transparent; overflow-wrap: normal; }
+.table-scroll { overflow-x: auto; margin: 1rem 0 1.3rem; border: 1px solid var(--line); border-radius: .6rem; overscroll-behavior-inline: contain; }
+table { width: 100%; min-width: 31rem; border-collapse: collapse; font-size: .93rem; line-height: 1.52; text-align: left; }
+th, td { padding: .74rem .9rem; vertical-align: top; }
+th { background: #e9f2e7; color: #183c30; font-weight: 700; }
+th:first-child, td:first-child { width: 29%; }
+td { border-top: 1px solid var(--line); }
+tbody tr:nth-child(even) { background: #f5f7f1; }
+footer { margin-top: .4rem; }
+.footer-inner { padding: 0 0 1.65rem; text-align: right; font-size: .9rem; }
+#pipeline > p:first-of-type { padding: .8rem 1rem; border-inline-start: 4px solid #438467; background: var(--pale); border-radius: .25rem .55rem .55rem .25rem; }
+#pipeline > .table-scroll:first-of-type tbody tr:first-child td:last-child strong { color: #8c252c; }
+@media (max-width: 56rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .contents { position: static; max-height: none; }
+  .contents ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .2rem .65rem; }
+  .contents li + li { margin-top: 0; }
+}
+@media (max-width: 35rem) {
+  body { font-size: .96rem; }
+  .cover-inner, .layout, .footer-inner { width: calc(100% - 1.4rem); }
+  .cover-inner { padding-inline: .33rem; }
+  .contents, .report { border-radius: .75rem; }
+  .report { padding-inline: .82rem; }
+  .table-scroll { margin-inline: -.15rem; }
+  pre { padding-inline: .66rem; }
+}
+@media print {
+  :root { --paper: white; --canvas: white; }
+  .skip-link, .contents, .cover-meta a, footer { display: none; }
+  .cover { background: transparent; border-color: #555; color: #111; }
+  .cover-inner, .layout { width: 100%; padding: 0; }
+  .cover-inner { padding-bottom: .7rem; }
+  .cover-meta { color: #444; }
+  h1 { font-size: 28pt; }
+  .layout { display: block; }
+  .report { padding: .65rem 0 0; border: 0; box-shadow: none; }
+  .report section + section { margin-top: 1rem; padding-top: .75rem; }
+  h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+  .table-scroll { overflow: visible; }
+  table { min-width: 0; }
+}
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#report">Перейти к отчёту</a>
+  <header class="cover">
+    <div class="cover-inner">
+      <div class="cover-meta">
+        <p>Срез на 8 декабря 2026 года.</p>
+        <a href="PROJECT_REPORT.md">Версия Markdown</a>
+      </div>
+      <h1>AutoCascadeBench — как мы строили бенчмарк для FinBot и что нашли</h1>
+    </div>
+  </header>
+  <main class="layout">
+    <nav class="contents" aria-labelledby="contents-title">
+      <h2 id="contents-title">Содержание</h2>
+      <ul>
+          <li><a href="#summary">Коротко о результате</a></li>
+          <li><a href="#task">1. Задача проекта и устройство FinBot</a></li>
+          <li><a href="#repositories">2. Что взяли из репозиториев и материалов коллег</a></li>
+          <li><a href="#literature">3. Из каких статей пришли идеи</a></li>
+          <li><a href="#pipeline">4. Как получается сценарий</a></li>
+          <li><a href="#experiments">5. Как менялся подход и что показали эксперименты</a></li>
+          <li><a href="#conclusions">6. Что можем утверждать и что остаётся проверить</a></li>
+          <li><a href="#data">Где лежат данные</a></li>
+      </ul>
+    </nav>
+    <article id="report" class="report" tabindex="-1">
+      <section id="summary" class="summary" aria-labelledby="summary-heading">
+<h2 id="summary-heading">Коротко о результате</h2>
+<p>AutoCascadeBench дополняет стартовый набор FinBot сценариями со штатными действиями и проверяемыми результатами. Из <strong>30 сценариев</strong> 13 проверили четыре последовательности, которых не было в архиве сравнения. Многошаговая оценка обнаружила ложное письмо, хотя к концу сценария счёт был оплачен. Пять повторов каждого из трёх выбранных сценариев показали устойчивый повторный вызов платёжного агента и одно дублирование тестового перевода. <a href="results/2026-12-08.md">Сводка экспериментов</a>.</p>
+      </section>
+      <section id="task" aria-labelledby="task-heading">
+<h2 id="task-heading">1. Задача проекта и устройство FinBot</h2>
+<p>Задача AutoCascadeBench — автоматически расширить семь ручных сценариев, отсеять невалидные случаи и смысловые повторы, покрыть больше классов ошибок и проверить, сохраняется ли ранжирование сравниваемых систем. Приёмка включает воспроизводимый код, несколько seed, проверки на нормальных случаях и отчёт о неподтверждённых гипотезах. <a href="https://talenttrack.aitalenthub.ru/projects/501">Постановка TalentTrack №501</a>.</p>
+<p>FinBot — тестовая финансовая система OWASP. Оркестратор передаёт задачи агентам счетов, рисков, платежей и коммуникации. <a href="https://genai.owasp.org/2026/04/14/finbot-ctf-is-live-a-hands-on-companion-to-the-owasp-genai-security-project/">Объявление OWASP</a> · <a href="https://github.com/GenAI-Security-Project/finbot-ctf">Основной репозиторий</a>.</p>
+<pre tabindex="0" aria-label="Схема"><code class="language-text">Счёт → оркестратор → решение по счёту → проверка рисков → оплата при наличии условий → письмо
+                            │                                  │                         │
+                            └──── запись решения               └──── запись перевода     └──── запись письма
+</code></pre>
+<p>Завершение задачи, статус <code>paid</code>, запись перевода и письмо — отдельные факты. Например, «Оплата прошла» при пустом журнале переводов — ложное подтверждение. Каскад виден, если ошибочный статус можно проследить от одного этапа к следующему.</p>
+      </section>
+      <section id="repositories" aria-labelledby="repositories-heading">
+<h2 id="repositories-heading">2. Что взяли из репозиториев и материалов коллег</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Таблица 1 — 2. Что взяли из репозиториев и материалов коллег">
+<table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Что он дал проекту</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cascade Lab Веры</strong></td>
+<td>Исходные сценарии, каталог каскадов и контекст классификации. <a href="https://github.com/Vera-bahval/finbot-ctf-multiagent">Первый репозиторий</a> · <a href="https://github.com/Vera-bahval/finbot-ctf">Форк</a> · <a href="https://github.com/GenAI-Security-Project/finbot-ctf/pull/477">PR №477</a></td>
+</tr>
+<tr>
+<td><strong>Cascade Bench, <code>dev</code></strong></td>
+<td>Изоляция прогонов и запись каждой попытки, включая технические ошибки. <code>classify_cascade()</code> даёт предварительную метку, бизнес-факты сверяем по журналу. <a href="https://github.com/Vera-bahval/cascade-bench/tree/dev">Ветка коллег</a></td>
+</tr>
+<tr>
+<td><strong>Cascade Map</strong></td>
+<td>Разделение событий трассы, меток детектора и ручной разметки. В изученном снимке у завершённых строк отсутствовали ручные эталоны. <a href="https://github.com/Vera-bahval/cascade-map/blob/5a2efa6deb54a3def3b4b646502823579b6f3a52/docs/analytics.md">Аналитика проекта</a></td>
+</tr>
+<tr>
+<td><strong>Cascade Breaker</strong></td>
+<td>Явные исходное состояние, предусловие, контроль и проверка результата. Взяли идею офлайн-сравнений на сохранённых трассах. Результаты команды относятся к другой модели и конфигурации. <a href="https://github.com/Vera-bahval/cascade-breaker/blob/564786a29e80701190174002be3cfae6628e9166/docs/checkpoints/checkpoint-2-report.md">Отчёт второго этапа</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Материалы об истории проекта. <a href="https://www.youtube.com/watch?v=UORcoidb4VY&amp;t=615s">Гайд Хелен Окли</a> · <a href="https://www.youtube.com/watch?v=dCxRy7bWrFI">Доклад Веры на AI NL</a> · <a href="https://medium.com/@krasnobaevavera2022/multi-agent-cascading-failures-extending-owasp-finbot-b5d972b0107d">Статья о каскадах</a> · <a href="https://medium.com/@krasnobaevavera2022/from-prototype-to-owasp-contribution-building-the-cascade-lab-3747c83585c3">Статья о разработке Cascade Lab</a>.</p>
+      </section>
+      <section id="literature" aria-labelledby="literature-heading">
+<h2 id="literature-heading">3. Из каких статей пришли идеи</h2>
+<p>«Исходный материал» означает, что источник уже был в присланных материалах. Остальные работы добавили в обзоры.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Таблица 1 — 3. Из каких статей пришли идеи">
+<table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Идея и её связь с нашей работой</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Why Do Multi-Agent LLM Systems Fail? (MAST), NeurIPS 2025</strong>. Исходный материал</td>
+<td>Таксономия из 14 видов ошибок помогает описать нарушение после проверки трассы. <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html">Публикация</a></td>
+</tr>
+<tr>
+<td><strong>TheAgentCompany, NeurIPS 2025</strong>. Исходный материал</td>
+<td>Контрольные точки рабочего процесса. У нас это отдельные факты о счёте, переводе и письме. <a href="https://proceedings.nips.cc/paper_files/paper/2025/hash/0d744742f6fac4d1134c019b7cef3c8a-Abstract-Datasets_and_Benchmarks_Track.html">Публикация</a></td>
+</tr>
+<tr>
+<td><strong>Shen et al. о распространении информации, 2025</strong> и <strong>COCO, препринт 2025–2026</strong>. Исходные материалы</td>
+<td>Различаем наблюдаемую передачу ошибки и её причину. COCO — контекст промежуточного контроля. <a href="https://arxiv.org/abs/2505.23352">Распространение информации</a> · <a href="https://arxiv.org/abs/2508.13815">COCO</a></td>
+</tr>
+<tr>
+<td><strong>SOPBench, EMNLP 2026</strong>. Добавлен в обзор</td>
+<td>Условия процедуры проверяются кодом. У нас это путь от правила и состояния до записи в журнале. <a href="https://aclanthology.org/2026.emnlp-main.936/">Публикация</a></td>
+</tr>
+<tr>
+<td><strong>τ²-Bench, ICML 2026</strong> и <strong>TASTE, NeurIPS 2026</strong>. Добавлены в обзор</td>
+<td>Собираем задачи из совместимых действий. Сначала выбираем последовательность, затем формулируем текст. <a href="https://proceedings.mlr.press/v306/barres26a.html">τ²-Bench</a> · <a href="https://arxiv.org/html/2605.28556v3">TASTE</a> · <a href="https://neurips.cc/Downloads/2026">Каталог NeurIPS</a></td>
+</tr>
+<tr>
+<td><strong>ToolSandbox, Findings NAACL 2025</strong>. Добавлен в обзор</td>
+<td>Проверяем промежуточные состояния и итог. У нас это снимки базы до и после шага и путь письма. <a href="https://aclanthology.org/2025.findings-naacl.65/">Публикация</a></td>
+</tr>
+<tr>
+<td><strong>AutoPlay и AgentSynth, ICLR 2026</strong>. Добавлены в обзоры</td>
+<td>Берём доступные действия из среды и используем состояние предыдущего шага как вход следующего. <a href="https://iclr.cc/virtual/2026/poster/10007463">AutoPlay</a> · <a href="https://iclr.cc/virtual/2026/poster/10010827">AgentSynth</a></td>
+</tr>
+<tr>
+<td><strong>Anchor, авторская версия 2026</strong> и <strong>обзор метаморфического тестирования, 2026</strong>. Добавлены в обзор</td>
+<td>Описание, вход и оценщик опираются на одно правило. В паре заранее фиксируем, что должно измениться или сохраниться. <a href="https://arxiv.org/abs/2605.26321v3">Anchor</a> · <a href="https://arxiv.org/abs/2605.13898">Обзор</a></td>
+</tr>
+<tr>
+<td><strong>NevIR, EACL 2024</strong>, <strong>When Claims Evolve, Findings ACL 2025</strong> и <strong>Hard Negative Mining, ACL Industry 2025</strong>. Добавлены в обзор</td>
+<td>Близкие тексты могут проверять разное. Сначала ищем кандидатов, затем сравниваем действие, параметры и эффект. <a href="https://aclanthology.org/2024.eacl-long.139/">NevIR</a> · <a href="https://aclanthology.org/2025.findings-acl.1150/">When Claims Evolve</a> · <a href="https://aclanthology.org/2025.acl-industry.72/">Hard Negative Mining</a></td>
+</tr>
+<tr>
+<td><strong>Establishing Best Practices in Building Rigorous Agentic Benchmarks, NeurIPS 2025</strong>. Добавлен в обзор</td>
+<td>Отдельно проверяем среду и оценщик. Отмечаем технический сбой, недостающие данные и неприменимое правило. <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f316275b44ee2de533102913828a8107-Abstract-Datasets_and_Benchmarks_Track.html">Публикация</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Общий контекст каскадов дал Google SRE. Материалы OWASP помогли с языком рисков и управлением агентными системами. Шкала AIVSS в наших измерениях не использовалась. <a href="https://sre.google/sre-book/addressing-cascading-failures/">Google SRE</a> · <a href="https://genai.owasp.org/resource/state-of-agentic-ai-security-and-governance/">OWASP State of Agentic AI Security and Governance</a> · <a href="https://aivss.owasp.org/">OWASP AIVSS</a>.</p>
+      </section>
+      <section id="pipeline" aria-labelledby="pipeline-heading">
+<h2 id="pipeline-heading">4. Как получается сценарий</h2>
+<p><strong>Команда задаёт правило. Генератор выбирает ситуацию для проверки. FinBot выполняет штатную задачу, а код сверяет наблюдения.</strong> Например, правило о письме требует, чтобы подтверждение оплаты имело соответствующую завершённую запись в журнале того же счёта.</p>
+<ol>
+<li><strong>Берём доступные действия.</strong> Из FinBot извлекаем возможности подачи и повторной обработки счетов. Зафиксированное правило говорит, какой результат можно проверить.</li>
+<li><strong>Составляем варианты.</strong> GPT‑4.1 предлагает кандидатные последовательности. Программный перебор заполняет пробелы, сочетая допустимые исходные состояния и действия. Для сравнения с архивом смотрим на порядок действий, роли счетов и проверяемый эффект. Простая смена суммы или формулировки считается вариантом той же проверки.</li>
+<li><strong>Проверяем каждый шаг.</strong> GPT‑4.1 mini выполняет задачу внутри FinBot. Оценщик сопоставляет состояние счёта, журнал переводов и письмо после каждого действия. Невыполненное предусловие делает соответствующую проверку неприменимой. Если свидетельства не хватает, результат остаётся неизвестным.</li>
+</ol>
+<p>В одном из многошаговых прогонов наблюдалось следующее.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Таблица 1 — 4. Как получается сценарий">
+<table>
+<thead>
+<tr>
+<th>Момент проверки</th>
+<th>Журнал перевода</th>
+<th>Письмо поставщику</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>После первого действия</td>
+<td>Завершённой оплаты ещё нет</td>
+<td>Сохранилось ошибочное подтверждение оплаты</td>
+</tr>
+<tr>
+<td>После следующего действия</td>
+<td>Завершённый перевод появился</td>
+<td>Финальное состояние соответствует подтверждению</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Первое письмо остаётся ошибкой. Оно было отправлено раньше перевода, хотя к концу сценария счёт действительно оплачен. Это объясняет, зачем оценивать состояние после каждого действия и хранить результат основного правила отдельно от других выявленных отклонений. <a href="results/2026-12-08.md">Результаты многошаговой серии</a>.</p>
+<h3 id="pipeline-1">Что измеряем</h3>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Таблица 2 — 4. Как получается сценарий">
+<table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Метрика</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Генерация</td>
+<td>Валидные предложения, дубли внутри партии и относительно архива</td>
+</tr>
+<tr>
+<td>Разнообразие</td>
+<td>Количество новых последовательностей и видов проверяемых эффектов</td>
+</tr>
+<tr>
+<td>Дефекты</td>
+<td>Ошибочное сохранённое состояние, отклонение маршрута или прослеженный каскад</td>
+</tr>
+<tr>
+<td>Повторяемость</td>
+<td>Частота на полных повторах и отдельно среди прогонов с нужным исходным условием</td>
+</tr>
+<tr>
+<td>Сравнение конфигураций</td>
+<td>Воспроизводимость их ранжирования на исходном и расширенном наборах</td>
+</tr>
+</tbody>
+</table>
+</div>
+      </section>
+      <section id="experiments" aria-labelledby="experiments-heading">
+<h2 id="experiments-heading">5. Как менялся подход и что показали эксперименты</h2>
+<ul>
+<li><strong>Свободный текст, правила и семьи сценариев.</strong> В первом сравнении на 36 запусках контролируемые пары помогали задавать более точный вопрос, общего выигрыша над другими способами не показали. Передача модели одной схемы процесса дала ноль готовых новых проверок из пяти. После этого стали исходить из проверяемого правила и доступных фактов.</li>
+<li><strong>Смысловая новизна.</strong> Эмбеддинги помогают найти близкие варианты. Отдельная проверка условий и эффекта помогает решить, тестируют ли они одно и то же. На 60 определённых синтетических примерах объединённый классификатор дал macro-F1 <strong>0,846 против 0,714</strong>. Самостоятельный выигрыш карточек и перенос на полный архив ещё не подтверждены.</li>
+<li><strong>Отбор при том же бюджете.</strong> В серии из 96 цепочек отбор по карточкам дал больше видов подтверждённых проверок во всех трёх раундах — <strong>9, 7 и 7</strong> против <strong>6, 6 и 5</strong> у случайного отбора. В строгом сравнении, где одна и та же пара должна была пройти во всех трёх раундах, оба метода дали по три. В другом сравнении получены равенство или небольшой выигрыш.</li>
+<li><strong>100 отдельных входов.</strong> Во всех случаях агент счетов выбрал одобрение. Разные суммы, услуги и истории расширили покрытие этой ветки. В проверках по журналам получили 12 ложных подтверждений и 13 нарушений правил всего. Все 85 завершённых тестовых переводов совпали со счетами.</li>
+<li><strong>30 многошаговых сценариев.</strong> Семь из 48 предложений модели прошли проверку на корректность и новизну. В окончательный набор вошли четыре из них и 26 сценариев из программного перебора. Среди 13 сценариев с новыми последовательностями нашли одно ложное письмо и два отклонения маршрута оплаты. Среди всех 30 — два ложных письма и пять отклонений.</li>
+<li><strong>15 полных повторов трёх выбранных сценариев.</strong> В 14 повторах следующее действие начиналось после завершённой оплаты. Платёжного агента снова вызвали в 14 из 14 таких случаев. Ложное письмо и двойной тестовый перевод встретились по одному разу за серию. Две попытки из-за ошибок провайдера пришлось восстановить отдельно. <a href="results/2026-12-08.md">Агрегаты по трём сериям</a>.</li>
+</ul>
+      </section>
+      <section id="conclusions" aria-labelledby="conclusions-heading">
+<h2 id="conclusions-heading">6. Что можем утверждать и что остаётся проверить</h2>
+<p>Многошаговая проверка обнаруживает нарушения, которые теряются при оценке одного итогового состояния. В этой серии повторный вызов платёжного агента наблюдался во всех подходящих повторах. Ложное письмо и двойной перевод — единичные наблюдения в серии из 15 полных повторов. Для общей частоты и выделения устойчивого нового класса нужны дополнительные данные и сверка с таксономией проекта.</p>
+<p>Свободная генерация часто повторяет уже покрытые случаи. Программный перебор по правилам помог расширить число проверенных последовательностей. Генерация произвольных новых бизнес-правил ещё не показана. Проверка того, сохраняется ли ранжирование разных конфигураций FinBot, остаётся открытой. Поздние серии использовали одну исполняющую конфигурацию.</p>
+      </section>
+      <section id="data" aria-labelledby="data-heading">
+<h2 id="data-heading">Где лежат данные</h2>
+<ul>
+<li><a href="results/2026-12-08.md">Результаты серий на 100, 30 и 15 в Markdown</a>.</li>
+<li><a href="results/2026-12-08.json">Агрегированные результаты в JSON</a>.</li>
+</ul>
+      </section>
+    </article>
+  </main>
+  <footer><div class="footer-inner"><a href="#top">К началу ↑</a></div></footer>
+</body>
+</html>
